@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, nomComplet } from '../config/site';
+---
+
+<Base title={`Confidentialité | ${nomComplet}, ostéopathe`} description="Politique de confidentialité du site : aucun cookie, aucune mesure d’audience, aucune donnée personnelle collectée." noindex>
+  <section class="section">
+    <div class="conteneur prose">
+      <h1>Politique de confidentialité</h1>
+
+      <h2>Aucun cookie, aucun suivi</h2>
+      <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ou de publicité. C’est pourquoi aucun bandeau de consentement ne s’affiche.</p>
+
+      <h2>Aucune donnée collectée par le site</h2>
+      <p>Le site ne comporte pas de formulaire. Aucune donnée personnelle n’est collectée lors de votre visite, en dehors des journaux techniques conservés temporairement par l’hébergeur pour assurer la sécurité du service.</p>
+
+      <h2>Prise de rendez-vous</h2>
+      <p>
+        Les boutons de rendez-vous renvoient vers {site.rendezVous.service}, un service externe. Les données que vous y saisissez sont traitées selon sa propre politique de confidentialité. Les liens contiennent des paramètres indiquant qu’ils proviennent de ce
+        site, sans aucune donnée vous concernant.
+      </p>
+
+      <h2>Données de santé</h2>
+      <p>Les informations recueillies lors de votre consultation sont couvertes par le secret professionnel et conservées de manière sécurisée au cabinet.</p>
+
+      <h2>Vos droits</h2>
+      <p>Pour toute question sur vos données, contactez {nomComplet} à {site.email} ou par téléphone au {site.telephone.affiche}. Vous pouvez également saisir la CNIL (cnil.fr).</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+  }
+</style>

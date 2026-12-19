@@ -1,0 +1,87 @@
+---
+interface Props {
+  titre?: string;
+}
+const { titre = 'Comment se passe une séance' } = Astro.props;
+const etapes = [
+  {
+    titre: 'L’échange',
+    texte: 'Nous parlons de ce qui vous amène, de vos antécédents, de vos traitements et de votre quotidien : travail, sport, sommeil.',
+  },
+  {
+    titre: 'Le bilan',
+    texte: 'Des tests de mobilité, debout puis allongé, pour repérer les zones raides. Je vérifie aussi qu’aucun signe ne nécessite d’abord un avis médical.',
+  },
+  {
+    titre: 'Le traitement',
+    texte: 'Des techniques manuelles choisies selon votre âge, votre état du jour et ce qui vous met à l’aise. Je vous explique ce que je fais au fur et à mesure.',
+  },
+  {
+    titre: 'Les conseils',
+    texte: 'Quelques gestes simples à reprendre chez vous et ce qu’il faut surveiller dans les jours qui suivent. Nous décidons ensemble s’il est utile de se revoir.',
+  },
+];
+---
+
+<section class="section etapes" aria-labelledby="titre-etapes">
+  <div class="conteneur">
+    <div class="intro-section">
+      <h2 id="titre-etapes">{titre}</h2>
+      <p>Comptez entre 45 minutes et une heure. Prévoyez une tenue souple : une partie de la séance peut se faire en sous-vêtements, toujours avec votre accord.</p>
+    </div>
+    <ol class="etapes__liste">
+      {
+        etapes.map((e) => (
+          <li>
+            <h3>{e.titre}</h3>
+            <p>{e.texte}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .etapes__liste {
+    list-style: none;
+    counter-reset: etape;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+  .etapes__liste li {
+    counter-increment: etape;
+    position: relative;
+    padding-top: 3.6rem;
+  }
+  .etapes__liste li::before {
+    content: counter(etape);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--mousse);
+  }
+  .etapes__liste li::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: 2.6rem;
+    right: 0;
+    border-top: 1px solid var(--gres);
+  }
+  .etapes__liste h3 {
+    font-size: var(--t-l);
+    margin-bottom: 0.4rem;
+  }
+  .etapes__liste p {
+    color: var(--argile);
+    margin: 0;
+  }
+</style>

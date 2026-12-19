@@ -1,0 +1,138 @@
+---
+import { avis as tousLesAvis, noteGoogle } from '../data/avis';
+import { site } from '../config/site';
+import { dateFr } from '../lib/outils';
+import Icone from './Icone.astro';
+
+interface Props {
+  /** Nombre d'avis affichés. */
+  nombre?: number;
+  /** Avis liés à ce motif affichés en premier. */
+  motif?: string;
+  titre?: string;
+}
+const { nombre = 6, motif, titre = 'L’avis des patients' } = Astro.props;
+const tries = motif ? [...tousLesAvis].sort((a, b) => Number(b.motif === motif) - Number(a.motif === motif)) : tousLesAvis;
+const selection = tries.slice(0, nombre);
+const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
+---
+
+<section class="section avis" aria-labelledby="titre-avis" id="avis">
+  <div class="conteneur">
+    <div class="avis__tete">
+      <div>
+        <h2 id="titre-avis">{titre}</h2>
+        <p class="avis__note">
+          <span class="etoiles" aria-hidden="true">{Array.from({ length: 5 }, () => <Icone nom="etoile" />)}</span>
+          <span><strong>{noteTexte} sur 5</strong> sur Google, {noteGoogle.nombre} avis</span>
+        </p>
+        {site.demo && <p class="avis__demo">Avis fictifs pour la démonstration, à remplacer par de vrais avis.</p>}
+      </div>
+      <div class="actions">
+        <a class="btn btn--contour" href={site.google.fiche} rel="noopener" target="_blank">Lire tous les avis</a>
+        <a class="btn btn--contour" href={site.google.laisserAvis} rel="noopener" target="_blank">Laisser un avis</a>
+      </div>
+    </div>
+
+    <ul class="avis__liste">
+      {
+        selection.map((a) => (
+          <li>
+            <figure>
+              <p class="avis__etoiles" aria-label={`Note : ${a.note} sur 5`}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <span class={i < a.note ? 'plein' : 'vide'}>
+                    <Icone nom="etoile" />
+                  </span>
+                ))}
+              </p>
+              <blockquote>
+                <p>{a.texte}</p>
+              </blockquote>
+              <figcaption>
+                {a.auteur}, <time datetime={a.date}>{dateFr(new Date(a.date))}</time>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .avis__tete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .avis__tete h2 {
+    margin-bottom: 0.4rem;
+  }
+  .avis__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .etoiles {
+    display: inline-flex;
+    color: #b07a1e;
+  }
+  .etoiles :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .avis__demo {
+    margin: 0.5rem 0 0;
+    font-size: var(--t-xs);
+    color: #8a3b2b;
+  }
+  .avis__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 20rem;
+    column-gap: 2.5rem;
+  }
+  .avis__liste li {
+    break-inside: avoid;
+    margin-bottom: 2.2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--gres);
+  }
+  figure {
+    margin: 0;
+  }
+  .avis__etoiles {
+    display: flex;
+    margin: 0 0 0.5rem;
+  }
+  .avis__etoiles :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .plein {
+    color: #b07a1e;
+  }
+  .vide {
+    color: var(--sable);
+  }
+  blockquote {
+    margin: 0 0 0.6rem;
+    font-family: var(--serif);
+    font-size: var(--t-m);
+    line-height: 1.5;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  figcaption {
+    font-size: var(--t-s);
+    color: var(--argile);
+  }
+</style>

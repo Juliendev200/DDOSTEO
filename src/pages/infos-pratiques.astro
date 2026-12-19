@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Ariane from '../components/Ariane.astro';
+import Faq from '../components/Faq.astro';
+import Icone from '../components/Icone.astro';
+import BandeauRdv from '../components/BandeauRdv.astro';
+import { site, nomComplet, itineraire, telHref, lienRdv, heureFr } from '../config/site';
+import { photos, prixFr } from '../lib/outils';
+import { pageFaq } from '../lib/schema';
+
+const ville = site.cabinet.ville;
+const ariane = [{ nom: 'Infos pratiques', chemin: '/infos-pratiques/' }];
+const heure = heureFr;
+const faq = [
+  {
+    q: 'Ma mutuelle rembourse-t-elle l’ostéopathie ?',
+    a: 'Beaucoup de complémentaires santé remboursent une partie des séances, souvent un montant fixe par séance dans la limite d’un nombre de séances par an. Le plus simple est de consulter votre contrat ou votre espace en ligne, ou d’appeler votre mutuelle avec la facture remise au cabinet.',
+  },
+  {
+    q: 'Faut-il passer par le médecin traitant ?',
+    a: 'Non, l’ostéopathie est en accès direct, sans ordonnance. Seule exception : pour un bébé de moins de 6 mois, une attestation médicale de non-contre-indication est obligatoire.',
+  },
+  {
+    q: 'Que se passe-t-il si je suis en retard ?',
+    a: 'Prévenez par téléphone dès que possible. Selon le planning de la journée, la séance pourra être raccourcie ou décalée.',
+  },
+];
+---
+
+<Base
+  title={`Tarifs, remboursement et accès | Ostéopathe ${ville}`}
+  description={`Tarif d’une séance d’ostéopathie à ${ville}, remboursement par les mutuelles, horaires, accès et stationnement. Toutes les infos avant votre rendez-vous.`}
+  ariane={ariane}
+  schema={[pageFaq(faq, '/infos-pratiques/')]}
+>
+  <section class="section">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <div class="intro-section">
+        <h1>Infos pratiques : tarifs, remboursement et accès</h1>
+        <p>Tout ce qu’il faut savoir avant de venir au cabinet de {nomComplet}, à {ville}.</p>
+      </div>
+
+      <div class="grille">
+        <section aria-labelledby="t-tarifs">
+          <h2 id="t-tarifs">Tarifs</h2>
+          <table>
+            <caption class="sr-only">Tarifs des consultations</caption>
+            <tbody>
+              {
+                site.tarifs.map((t) => (
+                  <tr>
+                    <th scope="row">{t.prestation}</th>
+                    <td>{prixFr(t.prix)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <p>Une séance dure {site.duree}. Paiement par {site.paiement.join(', ').toLowerCase()}. Une facture vous est remise à chaque séance.</p>
+        </section>
+
+        <section aria-labelledby="t-remboursement">
+          <h2 id="t-remboursement">Remboursement</h2>
+          <p>
+            L’ostéopathie n’est pas prise en charge par l’Assurance Maladie. En revanche, de nombreuses mutuelles et complémentaires santé remboursent une partie des séances, en général sous forme de forfait annuel. Vérifiez les conditions de votre contrat :
+            montant par séance, nombre de séances par an, titre du praticien exigé.
+          </p>
+        </section>
+
+        <section aria-labelledby="t-horaires">
+          <h2 id="t-horaires">Horaires</h2>
+          <dl class="horaires">
+            {
+              site.horaires.map((h) => (
+                <div>
+                  <dt>{h.libelle}</dt>
+                  <dd>
+                    {heure(h.ouverture)} – {heure(h.fermeture)}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>Uniquement sur rendez-vous, en ligne sur {site.rendezVous.service} ou par téléphone. Annulation au moins 24 heures à l’avance, s’il vous plaît.</p>
+          <div class="actions">
+            <a class="btn" href={lienRdv('infos-pratiques')} rel="noopener" target="_blank"><Icone nom="calendrier" />Prendre rendez-vous</a>
+            <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="t-acces">
+          <h2 id="t-acces">Adresse et accès</h2>
+          <p class="adresse">
+            {site.cabinet.nom}<br />
+            {site.cabinet.rue}<br />
+            {site.cabinet.codePostal} {site.cabinet.ville}
+          </p>
+          <ul>{site.cabinet.acces.map((a) => <li>{a}</li>)}</ul>
+          <p><a href={itineraire} rel="noopener" target="_blank">Calculer mon itinéraire</a></p>
+          <Image src={photos.facade} alt={`Façade et entrée du cabinet d’ostéopathie, ${site.cabinet.rue} à ${ville}`} widths={[480, 720]} sizes="(min-width: 48rem) 480px, 100vw" />
+        </section>
+
+        <section aria-labelledby="t-preparer">
+          <h2 id="t-preparer">Préparer votre séance</h2>
+          <ul>
+            <li>Vos examens récents : radios, IRM, comptes rendus.</li>
+            <li>La liste de vos traitements en cours.</li>
+            <li>Une tenue souple, ou des sous-vêtements dans lesquels vous êtes à l’aise.</li>
+            <li>Pour un bébé de moins de 6 mois : l’attestation du médecin et le carnet de santé.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sable">
+    <div class="conteneur">
+      <Faq questions={faq} />
+    </div>
+  </section>
+
+  <BandeauRdv emplacement="infos-pratiques-bas" />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+  }
+  .grille {
+    display: grid;
+    gap: 3rem 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+  .grille section {
+    padding-top: 1.2rem;
+    border-top: 2px solid var(--mousse);
+    max-width: var(--mesure);
+  }
+  h2 {
+    font-size: var(--t-xl);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  th,
+  td {
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--gres);
+    text-align: left;
+    font-weight: 400;
+  }
+  td {
+    text-align: right;
+    font-weight: 700;
+  }
+  .horaires div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--gres);
+  }
+  .horaires dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .adresse {
+    font-weight: 700;
+  }
+  .grille :global(img) {
+    border-radius: var(--rayon);
+    margin-top: 1rem;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  points: readonly string[];
+  titre?: string;
+}
+const { points, titre = 'Quand consulter d’abord un médecin' } = Astro.props;
+---
+
+<aside class="alerte" aria-labelledby="titre-alerte">
+  <h2 id="titre-alerte">{titre}</h2>
+  <p>L’ostéopathe ne pose pas de diagnostic médical. Consultez votre médecin, ou appelez le 15 en cas d’urgence, si :</p>
+  <ul>{points.map((p) => <li>{p}</li>)}</ul>
+</aside>
+
+<style>
+  .alerte {
+    max-width: var(--mesure);
+    margin-block: 2.5rem;
+    padding: 1.4rem 1.5rem 0.6rem;
+    background: #f6e6df;
+    border-left: 4px solid #8a3b2b;
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+  }
+  .alerte h2 {
+    margin-top: 0;
+    font-size: var(--t-l);
+    color: #6e2c1f;
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    padding-left: 1.2rem;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+</style>

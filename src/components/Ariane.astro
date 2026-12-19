@@ -1,0 +1,24 @@
+---
+import type { Miette } from '../lib/schema';
+interface Props {
+  miettes: Miette[];
+}
+const { miettes } = Astro.props;
+---
+
+<nav class="ariane" aria-label="Fil d’Ariane">
+  <ol>
+    <li><a href="/">Accueil</a></li>
+    {
+      miettes.map((m, i) =>
+        i === miettes.length - 1 ? (
+          <li aria-current="page">{m.nom}</li>
+        ) : (
+          <li>
+            <a href={m.chemin}>{m.nom}</a>
+          </li>
+        ),
+      )
+    }
+  </ol>
+</nav>

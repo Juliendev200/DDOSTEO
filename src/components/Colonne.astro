@@ -1,0 +1,63 @@
+---
+/**
+ * Colonne vertébrale stylisée : 24 vertèbres (7 cervicales, 12 dorsales, 5 lombaires)
+ * le long d'une courbe en S, qui grossissent de haut en bas comme dans le corps.
+ * Élément décoratif, ignoré par les lecteurs d'écran.
+ */
+interface Props {
+  hauteur?: number;
+  class?: string;
+}
+const { hauteur = 520, class: classe } = Astro.props;
+const largeur = 140;
+const cx = largeur / 2;
+const amp = 16;
+const n = 24;
+const vertebres = Array.from({ length: n }, (_, i) => {
+  const t = i / (n - 1);
+  const y = 14 + t * (hauteur - 60);
+  const x = cx + amp * Math.sin(Math.PI * (2 * t - 0.2));
+  const pente = (amp * Math.PI * 2 * Math.cos(Math.PI * (2 * t - 0.2))) / (hauteur - 60);
+  const angle = (-Math.atan(pente) * 180) / Math.PI;
+  const w = 16 + 26 * Math.pow(t, 0.9);
+  const h = 8 + 9 * t;
+  return { x, y, w, h, angle };
+});
+const derniere = vertebres[n - 1];
+const sy = derniere.y + derniere.h / 2 + 6;
+---
+
+<svg
+  class={classe}
+  viewBox={`0 0 ${largeur} ${hauteur}`}
+  width={largeur}
+  height={hauteur}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    vertebres.map((v) => (
+      <rect
+        x={(v.x - v.w / 2).toFixed(1)}
+        y={(v.y - v.h / 2).toFixed(1)}
+        width={v.w.toFixed(1)}
+        height={v.h.toFixed(1)}
+        rx={(v.h / 2.2).toFixed(1)}
+        transform={`rotate(${v.angle.toFixed(1)} ${v.x.toFixed(1)} ${v.y.toFixed(1)})`}
+      />
+    ))
+  }
+  <path
+    d={`M ${derniere.x - 20} ${sy} Q ${derniere.x} ${sy + 4} ${derniere.x + 20} ${sy} L ${derniere.x + 6} ${sy + 34} Q ${derniere.x} ${sy + 40} ${derniere.x - 6} ${sy + 34} Z`}
+  />
+</svg>
+
+<style>
+  svg {
+    fill: none;
+    stroke: var(--mousse);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+</style>

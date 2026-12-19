@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ariane from '../../components/Ariane.astro';
+import ListeMotifs from '../../components/ListeMotifs.astro';
+import Etapes from '../../components/Etapes.astro';
+import BandeauRdv from '../../components/BandeauRdv.astro';
+import { site } from '../../config/site';
+
+const ville = site.cabinet.ville;
+const ariane = [{ nom: 'Motifs de consultation', chemin: '/motifs/' }];
+---
+
+<Base
+  title={`Motifs de consultation en ostéopathie à ${ville}`}
+  description={`Dos, nuque, stress, sport, grossesse, bébés, seniors : quand consulter un ostéopathe à ${ville}, et quand voir d’abord un médecin.`}
+  ariane={ariane}
+>
+  <section class="section">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <div class="intro-section">
+        <h1>Pour quoi consulter un ostéopathe à {ville} ?</h1>
+        <p>
+          L’ostéopathie s’adresse à tous les âges, pour des douleurs et des gênes du quotidien qui touchent les articulations, les muscles et la mobilité. Chaque page détaille ce qu’une séance peut apporter, comment elle se déroule et les signes qui doivent
+          faire consulter un médecin en premier.
+        </p>
+      </div>
+      <ListeMotifs niveauTitre="h2" />
+    </div>
+  </section>
+  <div class="section--sable"><Etapes /></div>
+  <BandeauRdv emplacement="motifs-index" />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/alegreya';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
+import '../styles/global.css';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import BarreMobile from '../components/BarreMobile.astro';
+import { site } from '../config/site';
+import { grapheGlobal, filAriane, urlAbsolue, type Miette } from '../lib/schema';
+
+interface Props {
+  /** Balise <title> (60 caractères max). */
+  title: string;
+  /** Meta description (160 caractères max). */
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  /** Pages à exclure de Google (mentions légales…). */
+  noindex?: boolean;
+  /** Fil d'Ariane (hors accueil) pour les données structurées. */
+  ariane?: Miette[];
+  /** Blocs JSON-LD propres à la page. */
+  schema?: object[];
+  datePublication?: Date;
+}
+
+const {
+  title,
+  description,
+  image = '/og.jpg',
+  imageAlt = `${site.praticien.prenom} ${site.praticien.nom}, ostéopathe à ${site.cabinet.ville}`,
+  type = 'website',
+  noindex = false,
+  ariane,
+  schema = [],
+  datePublication,
+} = Astro.props;
+
+const canonique = urlAbsolue(Astro.url.pathname);
+const imageAbsolue = urlAbsolue(image);
+const robots = site.demo || noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+const graphe = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...grapheGlobal(),
+    ...(ariane ? [filAriane([{ nom: 'Accueil', chemin: '/' }, ...ariane])] : []),
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#e4d2b7" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.nomSite} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imageAbsolue} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {datePublication && <meta property="article:published_time" content={datePublication.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(graphe)} />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    {
+      site.demo && (
+        <div class="bandeau-demo" role="note">
+          Site de démonstration : coordonnées, avis et parcours sont fictifs. Pages non indexées par Google.
+        </div>
+      )
+    }
+    <EnTete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <PiedDePage />
+    <BarreMobile />
+  </body>
+</html>

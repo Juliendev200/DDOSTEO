@@ -1,0 +1,266 @@
+---
+import { getCollection } from 'astro:content';
+import { site, nomComplet, lienRdv } from '../config/site';
+import Icone from './Icone.astro';
+
+const motifs = (await getCollection('motifs')).sort((a, b) => a.data.ordre - b.data.ordre);
+const chemin = Astro.url.pathname;
+const actif = (prefixe: string) => (chemin.startsWith(prefixe) ? 'page' : undefined);
+---
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="marque" href="/" aria-label={`${nomComplet}, ostéopathe à ${site.cabinet.ville} – accueil`}>
+      <svg class="marque__signe" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="22" y="10" width="20" height="9" rx="4.5" />
+        <rect x="19" y="23" width="26" height="11" rx="5.5" />
+        <rect x="16" y="38" width="32" height="14" rx="7" />
+      </svg>
+      <span class="marque__texte">
+        <span class="marque__nom">{nomComplet}</span>
+        <span class="marque__metier">Ostéopathe à {site.cabinet.ville}</span>
+      </span>
+    </a>
+
+    <details class="menu-mobile">
+      <summary><Icone nom="menu" /><span>Menu</span></summary>
+      <nav aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="/motifs/">Motifs de consultation</a></li>
+          {motifs.map((m) => <li class="sous"><a href={`/motifs/${m.id}/`}>{m.data.nom}</a></li>)}
+          <li><a href="/le-praticien/">Le praticien</a></li>
+          <li><a href="/infos-pratiques/">Infos pratiques</a></li>
+          <li><a href="/blog/">Conseils</a></li>
+        </ul>
+      </nav>
+    </details>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li class="nav__deroulant">
+          <details>
+            <summary aria-current={actif('/motifs/')}>Motifs</summary>
+            <ul>
+              {motifs.map((m) => <li><a href={`/motifs/${m.id}/`}>{m.data.nom}</a></li>)}
+              <li class="tous"><a href="/motifs/">Tous les motifs</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="/le-praticien/" aria-current={actif('/le-praticien/')}>Le praticien</a></li>
+        <li><a href="/infos-pratiques/" aria-current={actif('/infos-pratiques/')}>Infos pratiques</a></li>
+        <li><a href="/blog/" aria-current={actif('/blog/')}>Conseils</a></li>
+      </ul>
+      <a class="btn entete__rdv" href={lienRdv('entete')} rel="noopener" target="_blank">
+        <Icone nom="calendrier" />Prendre rendez-vous
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Ferme les menus déroulants au clic extérieur ou avec Échap.
+  const menus = document.querySelectorAll<HTMLDetailsElement>('.entete details');
+  document.addEventListener('click', (e) => {
+    menus.forEach((d) => {
+      if (d.open && !d.contains(e.target as Node)) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((d) => {
+      if (d.open) {
+        d.open = false;
+        d.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--papier) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--gres) 45%, transparent);
+  }
+  .entete__barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.5rem;
+  }
+  .marque {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--encre);
+    text-decoration: none;
+  }
+  .marque__signe {
+    width: 2.3rem;
+    height: 2.3rem;
+    fill: var(--mousse);
+  }
+  .marque__texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .marque__nom {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .marque__metier {
+    font-size: var(--t-xs);
+    color: var(--argile);
+  }
+
+  .nav {
+    display: none;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav > ul {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .nav a:not(.btn),
+  .nav summary {
+    color: var(--encre);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .nav > ul > li > a:hover,
+  .nav summary:hover {
+    color: var(--mousse);
+  }
+  .nav [aria-current='page'] {
+    color: var(--mousse);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+  .nav summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav summary::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+  .nav__deroulant {
+    position: relative;
+  }
+  .nav__deroulant ul {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: -1rem;
+    min-width: 17rem;
+    background: var(--papier);
+    border: 1px solid var(--sable);
+    border-radius: var(--rayon);
+    box-shadow: 0 12px 30px -12px rgb(42 36 31 / 0.25);
+    padding: 0.5rem;
+  }
+  .nav__deroulant li a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 4px;
+  }
+  .nav__deroulant li a:hover {
+    background: var(--sable-clair);
+    color: var(--mousse);
+  }
+  .nav__deroulant .tous {
+    border-top: 1px solid var(--sable);
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+  }
+  .nav__deroulant .tous a {
+    color: var(--mousse);
+  }
+  .entete__rdv {
+    padding: 0.6rem 1rem;
+    font-size: var(--t-s);
+  }
+  .nav {
+    align-items: center;
+    gap: 1.8rem;
+  }
+
+  /* Menu mobile */
+  .menu-mobile summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--gres);
+    border-radius: var(--rayon);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .menu-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu-mobile summary :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .menu-mobile nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--papier);
+    border-bottom: 1px solid var(--sable);
+    box-shadow: 0 20px 30px -20px rgb(42 36 31 / 0.3);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+  }
+  .menu-mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem var(--gouttiere) 1.25rem;
+  }
+  .menu-mobile a {
+    display: block;
+    padding: 0.7rem 0;
+    color: var(--encre);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--sable-clair);
+  }
+  .menu-mobile .sous a {
+    padding-left: 1rem;
+    font-weight: 400;
+    color: var(--argile-fonce);
+  }
+
+  @media (min-width: 62rem) {
+    .menu-mobile {
+      display: none;
+    }
+    .nav {
+      display: flex;
+    }
+  }
+</style>

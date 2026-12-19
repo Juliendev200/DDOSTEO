@@ -1,0 +1,349 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Colonne from '../components/Colonne.astro';
+import Icone from '../components/Icone.astro';
+import ListeMotifs from '../components/ListeMotifs.astro';
+import Etapes from '../components/Etapes.astro';
+import Avis from '../components/Avis.astro';
+import Faq from '../components/Faq.astro';
+import InfosPratiques from '../components/InfosPratiques.astro';
+import BandeauRdv from '../components/BandeauRdv.astro';
+import { site, nomComplet, lienRdv, telHref } from '../config/site';
+import { noteGoogle } from '../data/avis';
+import { photos, dateFr } from '../lib/outils';
+import { pageFaq } from '../lib/schema';
+
+const ville = site.cabinet.ville;
+const articles = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+
+const faq = [
+  {
+    q: 'Faut-il une ordonnance pour consulter un ostéopathe ?',
+    a: 'Non. L’ostéopathie est en accès direct : vous pouvez prendre rendez-vous sans passer par votre médecin. Pour un bébé de moins de 6 mois, une attestation médicale de non-contre-indication est en revanche obligatoire.',
+  },
+  {
+    q: 'Les séances sont-elles remboursées ?',
+    a: 'L’Assurance Maladie ne rembourse pas l’ostéopathie. De nombreuses mutuelles prennent en charge une partie des séances, souvent sous forme de forfait annuel. Une facture vous est remise à chaque consultation pour vos démarches.',
+  },
+  {
+    q: 'Est-ce que l’ostéopathie fait mal ?',
+    a: 'Non, les techniques sont adaptées à chaque patient et à sa douleur du jour. Une sensation de fatigue ou de légères courbatures peuvent apparaître dans les 24 à 48 heures après la séance : c’est fréquent et sans gravité.',
+  },
+  {
+    q: 'Combien de séances sont nécessaires ?',
+    a: 'Cela dépend du motif. Pour une douleur récente, une à deux séances sont souvent proposées, puis nous faisons le point. Il n’y a jamais de forfait ni de nombre de séances imposé.',
+  },
+  {
+    q: 'Que faut-il apporter et comment s’habiller ?',
+    a: 'Apportez vos examens récents (radios, comptes rendus) et la liste de vos traitements. Prévoyez une tenue souple : une partie de la séance peut se faire en sous-vêtements, toujours avec votre accord.',
+  },
+  {
+    q: 'Comment annuler ou déplacer un rendez-vous ?',
+    a: `Directement sur ${site.rendezVous.service}, ou par téléphone au ${site.telephone.affiche}, au moins 24 heures à l’avance pour libérer le créneau pour un autre patient.`,
+  },
+];
+---
+
+<Base
+  title={`Ostéopathe à ${ville} (${site.cabinet.departementNumero}) – Approche douce, tous âges`}
+  description={`${nomComplet}, ostéopathe à ${ville} : mal de dos, nuque, stress, sportifs, grossesse, bébés et seniors. Sans ordonnance. Rendez-vous en ligne.`}
+  schema={[pageFaq(faq, '/')]}
+>
+  <section class="hero">
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <h1>{nomComplet}, ostéopathe à {ville}</h1>
+        <p class="hero__accroche">Des soins manuels doux pour retrouver un corps qui bouge librement.</p>
+        <p class="hero__chapo">
+          Mal de dos, nuque bloquée, tensions liées au stress, suivi de grossesse ou de bébé : je vous reçois au cabinet de {ville}, du lundi au samedi, pour une prise en charge adaptée à votre âge et à votre rythme.
+        </p>
+        <div class="actions">
+          <a class="btn" href={lienRdv('accueil-hero')} rel="noopener" target="_blank"><Icone nom="calendrier" />Prendre rendez-vous sur {site.rendezVous.service}</a>
+          <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
+        </div>
+        <ul class="hero__reperes">
+          <li>
+            <a href="#avis"><span class="etoile"><Icone nom="etoile" /></span>{noteGoogle.note.toLocaleString('fr-FR')}/5 sur Google ({noteGoogle.nombre} avis)</a>
+          </li>
+          <li>Sans ordonnance</li>
+          <li>Séance de {site.duree}</li>
+          <li>Pris en charge par de nombreuses mutuelles</li>
+        </ul>
+      </div>
+      <div class="hero__visuel">
+        <Colonne class="hero__colonne" hauteur={560} />
+        <div class="hero__arche">
+          <Image src={photos.portrait} alt={`${nomComplet}, ostéopathe, dans son cabinet de ${ville}`} widths={[360, 540, 720]} sizes="(min-width: 64rem) 360px, 70vw" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-motifs">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2 id="titre-motifs">Pour quoi consulter ?</h2>
+        <p>Les motifs les plus fréquents au cabinet. Chacun a sa page détaillée : ce que peut apporter une séance, comment elle se déroule, et quand consulter d’abord un médecin.</p>
+      </div>
+      <ListeMotifs />
+    </div>
+  </section>
+
+  <section class="section section--sable" aria-labelledby="titre-approche">
+    <div class="conteneur approche">
+      <div class="approche__photo">
+        <Image src={photos.seance} alt="Séance d’ostéopathie : travail manuel doux sur le dos d’une patiente" widths={[480, 720, 960]} sizes="(min-width: 64rem) 460px, 100vw" />
+      </div>
+      <div class="approche__texte">
+        <h2 id="titre-approche">Et si ces douleurs n’étaient pas une fatalité ?</h2>
+        <p>Un dos qui se bloque tous les hivers, une nuque qui tire chaque soir, des épaules qui ne redescendent plus : on finit souvent par s’y habituer. Pourtant, une partie de ces douleurs vient de zones qui ont perdu leur mobilité et obligent le reste du corps à compenser.</p>
+        <p>L’ostéopathie s’intéresse à ces liens. Je cherche avec vous ce qui coince, je travaille avec les mains pour redonner du mouvement, et je vous donne de quoi prolonger l’effet chez vous.</p>
+        <ul class="approche__points">
+          <li><strong>Du temps pour vous écouter.</strong> Chaque séance commence par un vrai échange.</li>
+          <li><strong>Des techniques adaptées à chacun.</strong> Du nourrisson au senior, rien de brusque, et toujours avec votre accord.</li>
+          <li><strong>Un travail en lien avec votre médecin.</strong> Si un symptôme relève d’un avis médical, je vous le dis et je vous oriente.</li>
+        </ul>
+        <a href="/le-praticien/">Découvrir son parcours et sa façon de travailler</a>
+      </div>
+    </div>
+  </section>
+
+  <Etapes />
+
+  <div class="section--sable">
+    <Avis />
+  </div>
+
+  <section class="section" aria-labelledby="titre-infos">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2 id="titre-infos">Infos pratiques</h2>
+        <p>
+          Le cabinet accueille les patients de {ville} et des communes voisines : {site.communes.slice(0, 5).join(', ')}…{' '}
+          <a href="/zone-intervention/">Voir toutes les communes</a>
+        </p>
+      </div>
+      <InfosPratiques />
+    </div>
+  </section>
+
+  <section class="section section--sable">
+    <div class="conteneur">
+      <Faq questions={faq} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-conseils">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2 id="titre-conseils">Conseils d’ostéopathe</h2>
+        <p>Des articles pour comprendre vos douleurs et agir au quotidien.</p>
+      </div>
+      <ul class="articles">
+        {
+          articles.map((a) => (
+            <li>
+              <p class="articles__date">
+                <time datetime={a.data.date.toISOString()}>{dateFr(a.data.date)}</time>
+              </p>
+              <h3>
+                <a href={`/blog/${a.id}/`}>{a.data.h1 ?? a.data.title}</a>
+              </h3>
+              <p>{a.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/blog/">Tous les conseils</a></p>
+    </div>
+  </section>
+
+  <BandeauRdv emplacement="accueil-bas" />
+</Base>
+
+<style>
+  .hero {
+    background: var(--sable);
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem);
+    overflow: hidden;
+  }
+  .hero__grille {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: var(--t-m);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--mousse);
+    margin-bottom: 1rem;
+  }
+  .hero__accroche {
+    font-family: var(--serif);
+    font-size: var(--t-3xl);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 19ch;
+    margin-bottom: 1.4rem;
+    text-wrap: balance;
+  }
+  .hero__chapo {
+    max-width: 36rem;
+    color: var(--argile-fonce);
+    margin-bottom: 1.8rem;
+  }
+  .hero__reperes {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    font-size: var(--t-s);
+    color: var(--encre);
+  }
+  .hero__reperes li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hero__reperes li + li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mousse);
+    margin-right: 0.2rem;
+  }
+  .hero__reperes a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .etoile {
+    color: #b07a1e;
+    display: inline-flex;
+  }
+  .etoile :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .hero__visuel {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+  }
+  .hero__arche {
+    width: min(70vw, 22.5rem);
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--rayon) var(--rayon);
+    overflow: hidden;
+    background: var(--sable-clair);
+    position: relative;
+    z-index: 1;
+  }
+  .hero__arche :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :global(.hero__colonne) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(calc(-50% - min(35vw, 11.25rem) - 2.5rem));
+    height: 105%;
+    width: auto;
+    z-index: 0;
+  }
+
+  .approche {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .approche__photo :global(img) {
+    border-radius: var(--rayon);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .approche__texte {
+    max-width: 38rem;
+  }
+  .approche__points {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+  }
+  .approche__points li {
+    padding: 0.8rem 0 0.8rem 1.3rem;
+    border-left: 2px solid var(--mousse);
+    margin-bottom: 0.6rem;
+  }
+  .approche__texte > a {
+    font-weight: 700;
+  }
+
+  .articles {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .articles li {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--gres);
+  }
+  .articles h3 {
+    font-size: var(--t-l);
+  }
+  .articles h3 a {
+    color: var(--encre);
+    text-decoration: none;
+  }
+  .articles h3 a:hover {
+    color: var(--mousse);
+    text-decoration: underline;
+  }
+  .articles__date {
+    font-size: var(--t-s);
+    color: var(--argile);
+    margin-bottom: 0.4rem;
+  }
+  .articles li > p:last-child {
+    color: var(--argile);
+    margin: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grille {
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .hero__arche {
+      width: 22.5rem;
+    }
+    :global(.hero__colonne) {
+      transform: translateX(calc(-50% - 11.25rem - 3rem));
+    }
+    .approche {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    :global(.hero__colonne) {
+      display: none;
+    }
+  }
+</style>

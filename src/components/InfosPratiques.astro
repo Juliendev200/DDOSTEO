@@ -1,0 +1,95 @@
+---
+import { site, itineraire, telHref, heureFr } from '../config/site';
+import { prixFr } from '../lib/outils';
+import Icone from './Icone.astro';
+
+interface Props {
+  titreNiveau?: 'h2' | 'h3';
+  lienDetail?: boolean;
+}
+const { lienDetail = true } = Astro.props;
+---
+
+<div class="infos">
+  <div class="infos__bloc">
+    <h3>Tarifs et durée</h3>
+    <dl class="infos__tarifs">
+      {
+        site.tarifs.map((t) => (
+          <div>
+            <dt>{t.prestation}</dt>
+            <dd>{prixFr(t.prix)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p>Séance de {site.duree}. Paiement par {site.paiement.join(', ').toLowerCase()}.</p>
+  </div>
+
+  <div class="infos__bloc">
+    <h3>Remboursement</h3>
+    <p>L’Assurance Maladie ne rembourse pas l’ostéopathie, mais de nombreuses mutuelles prennent en charge une partie des séances. Une facture vous est remise à chaque consultation.</p>
+    <p>Pas besoin d’ordonnance pour consulter.</p>
+  </div>
+
+  <div class="infos__bloc">
+    <h3>Adresse et horaires</h3>
+    <p class="infos__ligne"><Icone nom="lieu" /><span>{site.cabinet.rue}<br />{site.cabinet.codePostal} {site.cabinet.ville}</span></p>
+    <p class="infos__ligne">
+      <Icone nom="horloge" /><span>{site.horaires.map((h) => <>{h.libelle} : {heureFr(h.ouverture)} – {heureFr(h.fermeture)}<br /></>)}</span>
+    </p>
+    <p class="infos__ligne"><Icone nom="telephone" /><a href={telHref}>{site.telephone.affiche}</a></p>
+    <p class="infos__liens">
+      <a href={itineraire} rel="noopener" target="_blank">Itinéraire</a>
+      {lienDetail && <a href="/infos-pratiques/">Toutes les infos pratiques</a>}
+    </p>
+  </div>
+</div>
+
+<style>
+  .infos {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .infos__bloc {
+    padding-top: 1.2rem;
+    border-top: 2px solid var(--mousse);
+  }
+  h3 {
+    font-size: var(--t-l);
+  }
+  .infos__tarifs {
+    margin: 0 0 1rem;
+  }
+  .infos__tarifs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--gres);
+  }
+  .infos__tarifs dd {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .infos__ligne {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .infos__ligne :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.25rem;
+    flex: none;
+    color: var(--mousse);
+  }
+  .infos__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-weight: 700;
+  }
+</style>

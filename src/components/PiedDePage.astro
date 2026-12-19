@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import { site, nomComplet, itineraire, telHref, lienRdv, heureFr } from '../config/site';
+
+const motifs = (await getCollection('motifs')).sort((a, b) => a.data.ordre - b.data.ordre);
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div>
+      <p class="pied__nom">{nomComplet}</p>
+      <p>{site.praticien.titre} à {site.cabinet.ville}</p>
+      <address>
+        {site.cabinet.rue}<br />
+        {site.cabinet.codePostal} {site.cabinet.ville}<br />
+        <a href={telHref}>{site.telephone.affiche}</a>
+      </address>
+      <p class="pied__liens">
+        <a href={itineraire} rel="noopener" target="_blank">Itinéraire</a>
+        <a href={lienRdv('pied-de-page')} rel="noopener" target="_blank">Rendez-vous sur {site.rendezVous.service}</a>
+      </p>
+    </div>
+
+    <div>
+      <p class="pied__titre">Horaires</p>
+      <dl class="pied__horaires">
+        {
+          site.horaires.map((h) => (
+            <>
+              <dt>{h.libelle}</dt>
+              <dd>
+                {heureFr(h.ouverture)} – {heureFr(h.fermeture)}
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+      <p class="pied__note">Sur rendez-vous uniquement.</p>
+    </div>
+
+    <nav aria-label="Motifs de consultation">
+      <p class="pied__titre">Motifs de consultation</p>
+      <ul>
+        {motifs.map((m) => <li><a href={`/motifs/${m.id}/`}>{m.data.nom}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Informations">
+      <p class="pied__titre">Le cabinet</p>
+      <ul>
+        <li><a href="/le-praticien/">Le praticien</a></li>
+        <li><a href="/infos-pratiques/">Tarifs et accès</a></li>
+        <li><a href="/zone-intervention/">Communes desservies</a></li>
+        <li><a href="/blog/">Conseils</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>© {annee} {nomComplet}, ostéopathe à {site.cabinet.ville}</p>
+    <p>
+      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/confidentialite/">Confidentialité</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    background: var(--encre);
+    color: var(--sable-clair);
+    padding-block: 3.5rem 6rem;
+    font-size: var(--t-s);
+  }
+  .pied a {
+    color: var(--sable-clair);
+  }
+  .pied a:hover {
+    color: #fff;
+  }
+  .pied__grille {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .pied__nom {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    color: #fff;
+  }
+  .pied__titre {
+    font-family: var(--serif);
+    font-size: var(--t-m);
+    font-weight: 700;
+    color: #fff;
+  }
+  address {
+    font-style: normal;
+    margin-bottom: 1rem;
+  }
+  .pied ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pied li {
+    margin-bottom: 0.4rem;
+  }
+  .pied__liens {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .pied__horaires {
+    margin: 0 0 0.6rem;
+  }
+  .pied__horaires dt {
+    font-weight: 700;
+  }
+  .pied__horaires dd {
+    margin: 0 0 0.5rem;
+  }
+  .pied__note {
+    color: var(--gres);
+  }
+  .pied__bas {
+    padding-inline: 0;
+    width: calc(100% - 2 * var(--gouttiere));
+    max-width: calc(var(--large) - 2 * var(--gouttiere));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(243 233 218 / 0.18);
+    color: var(--gres);
+  }
+  .pied__bas p {
+    margin: 0;
+    display: flex;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .pied {
+      padding-bottom: 3rem;
+    }
+  }
+</style>

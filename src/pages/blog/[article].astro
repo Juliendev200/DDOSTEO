@@ -1,0 +1,164 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ariane from '../../components/Ariane.astro';
+import Faq from '../../components/Faq.astro';
+import BandeauRdv from '../../components/BandeauRdv.astro';
+import Icone from '../../components/Icone.astro';
+import { site, nomComplet, lienRdv } from '../../config/site';
+import { dateFr, tempsLecture, nombreMots } from '../../lib/outils';
+import { article as schemaArticle, pageFaq } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('blog');
+  return articles.map((article) => ({ params: { article: article.id }, props: { article } }));
+}
+
+interface Props {
+  article: CollectionEntry<'blog'>;
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const d = article.data;
+const chemin = `/blog/${article.id}/`;
+const titre = d.h1 ?? d.title;
+const motif = await getEntry(d.motif);
+const autres = (await getCollection('blog', (a) => a.id !== article.id))
+  .sort((a, b) => Number(b.data.motif.id === d.motif.id) - Number(a.data.motif.id === d.motif.id) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const ariane = [
+  { nom: 'Conseils', chemin: '/blog/' },
+  { nom: titre, chemin },
+];
+const schema = [
+  schemaArticle({ titre, description: d.description, chemin, date: d.date, maj: d.maj, image: '/og.jpg', mots: nombreMots(article.body) }),
+  ...(d.faq.length ? [pageFaq(d.faq, chemin)] : []),
+];
+---
+
+<Base title={d.title} description={d.description} type="article" ariane={ariane} schema={schema} datePublication={d.date}>
+  <article>
+    <header class="tete">
+      <div class="conteneur">
+        <Ariane miettes={ariane} />
+        <h1>{titre}</h1>
+        <p class="meta">
+          <span>Par <a href="/le-praticien/">{nomComplet}</a>, ostéopathe à {site.cabinet.ville}</span>
+          <span>Publié le <time datetime={d.date.toISOString()}>{dateFr(d.date)}</time></span>
+          {d.maj && <span>Mis à jour le <time datetime={d.maj.toISOString()}>{dateFr(d.maj)}</time></span>}
+          <span>{tempsLecture(article.body)} min de lecture</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="conteneur corps">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        motif && (
+          <aside class="reconnaitre" aria-labelledby="titre-reconnaitre">
+            <h2 id="titre-reconnaitre">Vous vous reconnaissez dans cet article ?</h2>
+            <p>
+              {site.praticien.prenom} vous reçoit au cabinet de {site.cabinet.ville} pour faire le point. Découvrez la prise en charge <a href={`/motifs/${motif.id}/`}>{motif.data.nom.toLowerCase()}</a>, ou réservez directement.
+            </p>
+            <a class="btn" href={lienRdv(`article-${article.id}`)} rel="noopener" target="_blank">
+              <Icone nom="calendrier" />
+              Prendre rendez-vous
+            </a>
+          </aside>
+        )
+      }
+
+      {d.faq.length > 0 && <Faq questions={d.faq} titre="Questions fréquentes" />}
+
+      <aside class="auteur" aria-label="À propos de l’auteur">
+        <p>
+          <strong>{nomComplet}</strong> est ostéopathe à {site.cabinet.ville} ({site.cabinet.departement}). Il reçoit adultes, enfants, nourrissons, femmes enceintes, sportifs et seniors. Ces conseils ne remplacent pas une consultation médicale.{' '}
+          <a href="/le-praticien/">Son parcours</a>
+        </p>
+      </aside>
+    </div>
+  </article>
+
+  <section class="section section--sable" aria-labelledby="titre-autres">
+    <div class="conteneur">
+      <h2 id="titre-autres">Articles similaires</h2>
+      <ul class="autres">
+        {
+          autres.map((a) => (
+            <li>
+              <a href={`/blog/${a.id}/`}>{a.data.h1 ?? a.data.title}</a>
+              <p>{a.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <BandeauRdv emplacement={`article-${article.id}-bas`} />
+</Base>
+
+<style>
+  .tete {
+    background: var(--sable-clair);
+    padding-block: 2rem clamp(2.2rem, 5vw, 3rem);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+    max-width: 24ch;
+    line-height: 1.08;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin: 0;
+    color: var(--argile-fonce);
+    font-size: var(--t-s);
+  }
+  .corps {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    display: grid;
+    gap: 3rem;
+  }
+  .reconnaitre {
+    max-width: var(--mesure);
+    padding: 1.6rem 1.7rem;
+    background: var(--sable);
+    border-radius: var(--rayon);
+  }
+  .reconnaitre h2 {
+    font-size: var(--t-xl);
+  }
+  .auteur {
+    max-width: var(--mesure);
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--gres);
+    font-size: var(--t-s);
+    color: var(--argile-fonce);
+  }
+  .autres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .autres li {
+    padding-top: 1rem;
+    border-top: 1px solid var(--gres);
+  }
+  .autres a {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    font-weight: 600;
+  }
+  .autres p {
+    margin: 0.4rem 0 0;
+    color: var(--argile);
+  }
+</style>

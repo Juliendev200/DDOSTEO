@@ -1,0 +1,36 @@
+---
+import { lienRdv, telHref } from '../config/site';
+import Icone from './Icone.astro';
+---
+
+<div class="barre-mobile">
+  <a class="btn" href={lienRdv('barre-mobile')} rel="noopener" target="_blank"><Icone nom="calendrier" />Rendez-vous</a>
+  <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />Appeler</a>
+</div>
+
+<style>
+  .barre-mobile {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.6rem;
+    padding: 0.7rem var(--gouttiere) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--papier);
+    border-top: 1px solid var(--sable);
+    box-shadow: 0 -10px 24px -18px rgb(42 36 31 / 0.4);
+  }
+  .barre-mobile .btn {
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+  }
+  .barre-mobile .btn--contour {
+    background: var(--papier);
+  }
+  @media (min-width: 48rem) {
+    .barre-mobile {
+      display: none;
+    }
+  }
+</style>

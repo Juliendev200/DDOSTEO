@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, nomComplet, adresseLigne } from '../config/site';
+---
+
+<Base title={`Mentions légales | ${nomComplet}, ostéopathe`} description={`Mentions légales du site de ${nomComplet}, ostéopathe à ${site.cabinet.ville}.`} noindex>
+  <section class="section">
+    <div class="conteneur prose">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        {nomComplet}, {site.praticien.titre}<br />
+        Entreprise individuelle, SIRET : à compléter<br />
+        {adresseLigne}<br />
+        Téléphone : {site.telephone.affiche}<br />
+        E-mail : {site.email}<br />
+        Directeur de la publication : {nomComplet}
+      </p>
+
+      <h2>Hébergement</h2>
+      <p>À compléter selon l’hébergeur retenu (Cloudflare Pages par défaut) : raison sociale, adresse et téléphone de l’hébergeur.</p>
+
+      <h2>Exercice professionnel</h2>
+      <p>
+        L’usage professionnel du titre d’ostéopathe est encadré par la loi n° 2002-303 du 4 mars 2002 (article 75) et le décret n° 2007-435 du 25 mars 2007 relatif aux actes et aux conditions d’exercice de l’ostéopathie. Numéro d’enregistrement : {site.praticien.numeroRpps}.
+      </p>
+
+      <h2>Médiation de la consommation</h2>
+      <p>Coordonnées du médiateur de la consommation : à compléter.</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>L’ensemble des textes, photographies et éléments graphiques de ce site est protégé. Toute reproduction sans autorisation est interdite.</p>
+
+      <h2>Contenu médical</h2>
+      <p>Les informations publiées sur ce site sont fournies à titre informatif. Elles ne remplacent ni une consultation, ni un diagnostic médical. En cas d’urgence, appelez le 15.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Ariane from '../components/Ariane.astro';
+import ListeMotifs from '../components/ListeMotifs.astro';
+import BandeauRdv from '../components/BandeauRdv.astro';
+import { site, nomComplet, itineraire } from '../config/site';
+
+const ville = site.cabinet.ville;
+const ariane = [{ nom: 'Communes desservies', chemin: '/zone-intervention/' }];
+const communes = site.communes;
+---
+
+<Base
+  title={`Ostéopathe à ${ville} et alentours (${site.cabinet.departementNumero})`}
+  description={`Le cabinet d’ostéopathie de ${ville} reçoit les patients d’${communes[0]}, ${communes[1]}, ${communes[2]} et des communes du Val d’Essonne.`}
+  ariane={ariane}
+>
+  <section class="section">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <div class="prose">
+        <h1>Un ostéopathe à {ville}, près de chez vous</h1>
+        <p class="chapo">
+          Le cabinet de {nomComplet} se trouve au {site.cabinet.rue}, à {ville} ({site.cabinet.codePostal}). Il accueille les patients de la commune, mais aussi de tout le secteur du Val d’Essonne.
+        </p>
+
+        <h2>Les communes d’où viennent nos patients</h2>
+        <ul class="communes">{communes.map((c) => <li>{c}</li>)}</ul>
+        <p>
+          Vous habitez ailleurs dans l’{site.cabinet.departement} ? Le cabinet est ouvert à tous, sur rendez-vous. Le stationnement est gratuit devant l’entrée, et le cabinet est de plain-pied.
+        </p>
+        <p><a href={itineraire} rel="noopener" target="_blank">Calculer l’itinéraire depuis chez vous</a></p>
+
+        <h2>Pourquoi consulter près de chez soi ?</h2>
+        <p>
+          Quand le dos est bloqué ou que la nuque ne tourne plus, chaque kilomètre en voiture compte. Un cabinet proche permet aussi de caler plus facilement un rendez-vous entre le travail, l’école et les activités, et de revenir si besoin sans y passer la
+          demi-journée.
+        </p>
+        <p>Les consultations ont lieu uniquement au cabinet : l’équipement et l’installation y sont adaptés à chaque patient, du nourrisson à la personne âgée.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sable" aria-labelledby="titre-motifs">
+    <div class="conteneur">
+      <h2 id="titre-motifs">Les motifs de consultation</h2>
+      <ListeMotifs />
+    </div>
+  </section>
+
+  <BandeauRdv emplacement="zone" />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+  }
+  .chapo {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    line-height: 1.45;
+  }
+  .communes {
+    list-style: none;
+    padding: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .communes li {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--gres);
+    border-radius: 999px;
+    margin: 0 !important;
+  }
+</style>

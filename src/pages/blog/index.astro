@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ariane from '../../components/Ariane.astro';
+import BandeauRdv from '../../components/BandeauRdv.astro';
+import { site, nomComplet } from '../../config/site';
+import { dateFr, tempsLecture } from '../../lib/outils';
+import { urlAbsolue } from '../../lib/schema';
+
+const articles = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const motifs = new Map((await getCollection('motifs')).map((m) => [m.id, m.data.nom]));
+const ariane = [{ nom: 'Conseils', chemin: '/blog/' }];
+const collection = {
+  '@type': 'CollectionPage',
+  '@id': `${urlAbsolue('/blog/')}#page`,
+  name: 'Conseils d’ostéopathe',
+  url: urlAbsolue('/blog/'),
+  hasPart: articles.map((a) => ({ '@id': `${urlAbsolue(`/blog/${a.id}/`)}#article` })),
+};
+---
+
+<Base
+  title={`Conseils d’ostéopathe : dos, nuque, sport | ${site.cabinet.ville}`}
+  description={`Torticolis, lumbago, écrans, stress, course à pied : les conseils de ${nomComplet}, ostéopathe à ${site.cabinet.ville}, pour agir au quotidien.`}
+  ariane={ariane}
+  schema={[collection]}
+>
+  <section class="section">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <div class="intro-section">
+        <h1>Conseils d’ostéopathe pour le dos, la nuque et le quotidien</h1>
+        <p>Des articles pour comprendre d’où viennent vos douleurs, savoir comment réagir et reconnaître les situations où il faut consulter un médecin.</p>
+      </div>
+
+      <ol class="liste">
+        {
+          articles.map((a) => (
+            <li>
+              <p class="meta">
+                <time datetime={a.data.date.toISOString()}>{dateFr(a.data.date)}</time>
+                <span>{motifs.get(a.data.motif.id)}</span>
+                <span>{tempsLecture(a.body)} min de lecture</span>
+              </p>
+              <h2>
+                <a href={`/blog/${a.id}/`}>{a.data.h1 ?? a.data.title}</a>
+              </h2>
+              <p>{a.data.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <BandeauRdv emplacement="blog-index" />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+  }
+  .liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+  }
+  .liste li {
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--gres);
+  }
+  .liste h2 {
+    font-size: var(--t-xl);
+    margin-bottom: 0.4rem;
+  }
+  .liste h2 a {
+    color: var(--encre);
+    text-decoration: none;
+  }
+  .liste h2 a:hover {
+    color: var(--mousse);
+    text-decoration: underline;
+  }
+  .liste li > p:last-child {
+    color: var(--argile);
+    margin: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    font-size: var(--t-s);
+    color: var(--argile);
+    margin-bottom: 0.5rem;
+  }
+</style>

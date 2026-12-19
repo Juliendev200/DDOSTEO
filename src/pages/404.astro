@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ListeMotifs from '../components/ListeMotifs.astro';
+import { lienRdv } from '../config/site';
+---
+
+<Base title="Page introuvable" description="Cette page n’existe pas ou a été déplacée." noindex>
+  <section class="section">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h1>Cette page est introuvable</h1>
+        <p>Elle a peut-être été déplacée. Vous pouvez revenir à <a href="/">l’accueil</a>, <a href={lienRdv('404')} rel="noopener" target="_blank">prendre rendez-vous</a> ou consulter l’un des motifs ci-dessous.</p>
+      </div>
+      <ListeMotifs />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+  }
+</style>

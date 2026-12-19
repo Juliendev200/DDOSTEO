@@ -1,0 +1,71 @@
+---
+import { site, lienRdv, telHref } from '../config/site';
+import Icone from './Icone.astro';
+
+interface Props {
+  titre?: string;
+  texte?: string;
+  emplacement: string;
+}
+const {
+  titre = 'Prendre rendez-vous au cabinet',
+  texte = `Réservez en ligne sur ${site.rendezVous.service} ou appelez directement. Consultations du lundi au samedi, sans ordonnance.`,
+  emplacement,
+} = Astro.props;
+---
+
+<section class="bandeau-rdv" aria-label="Prise de rendez-vous">
+  <div class="conteneur bandeau-rdv__contenu">
+    <div>
+      <h2>{titre}</h2>
+      <p>{texte}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--clair" href={lienRdv(emplacement)} rel="noopener" target="_blank"><Icone nom="calendrier" />Réserver sur {site.rendezVous.service}</a>
+      <a class="btn btn--contour-clair" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bandeau-rdv {
+    background: var(--mousse);
+    color: #fff;
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .bandeau-rdv__contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+  h2 {
+    font-size: var(--t-2xl);
+    margin-bottom: 0.4rem;
+  }
+  p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--sable-clair);
+  }
+  .btn--clair {
+    background: var(--sable-clair);
+    border-color: var(--sable-clair);
+    color: var(--mousse-fonce);
+  }
+  .btn--clair:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--mousse-fonce);
+  }
+  .btn--contour-clair {
+    background: transparent;
+    border-color: var(--sable-clair);
+    color: #fff;
+  }
+  .btn--contour-clair:hover {
+    background: var(--mousse-fonce);
+    border-color: #fff;
+  }
+</style>

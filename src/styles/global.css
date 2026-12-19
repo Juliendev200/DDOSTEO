@@ -1,0 +1,258 @@
+/* ------------------------------------------------------------------
+   Charte : sable chaud + vert mousse (clin d'œil à Vert-le-Petit)
+   Titres : Alegreya (serif humaniste, trait de plume = la main)
+   Texte  : Alegreya Sans (même famille, lisible, tous âges)
+------------------------------------------------------------------- */
+:root {
+  --papier: #fdfbf7;
+  --sable-clair: #f3e9da;
+  --sable: #e4d2b7;
+  --gres: #b99b72;
+  --mousse: #34503a;
+  --mousse-fonce: #263b2b;
+  --encre: #2a241f;
+  --argile: #6a5d51;
+  --argile-fonce: #574b40;
+
+  --serif: 'Alegreya Variable', 'Alegreya', Georgia, serif;
+  --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Échelle typographique (rapport 1,25) */
+  --t-xs: 0.875rem;
+  --t-s: 1rem;
+  --t-m: 1.125rem;
+  --t-l: 1.4rem;
+  --t-xl: 1.75rem;
+  --t-2xl: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
+  --t-3xl: clamp(2.3rem, 1.5rem + 3vw, 3.6rem);
+
+  --mesure: 66ch;
+  --large: 72rem;
+  --gouttiere: clamp(1.25rem, 4vw, 2.5rem);
+  --espace-section: clamp(3.5rem, 8vw, 6.5rem);
+  --rayon: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: var(--t-m);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--t-2xl);
+}
+h3 {
+  font-size: var(--t-l);
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--mousse);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--mousse-fonce);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mousse);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--mousse);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+/* ---------- Mise en page ---------- */
+.conteneur {
+  width: 100%;
+  max-width: var(--large);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+.section {
+  padding-block: var(--espace-section);
+}
+.section--sable {
+  background: var(--sable-clair);
+}
+
+.intro-section {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+.intro-section p {
+  color: var(--argile);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--rayon);
+  border: 2px solid var(--mousse);
+  background: var(--mousse);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: var(--t-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  background: var(--mousse-fonce);
+  border-color: var(--mousse-fonce);
+  color: #fff;
+}
+.btn--contour {
+  background: transparent;
+  color: var(--mousse);
+}
+.btn--contour:hover {
+  background: var(--mousse);
+  color: #fff;
+}
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Textes longs (Markdown) ---------- */
+.prose {
+  max-width: var(--mesure);
+}
+.prose h2 {
+  font-size: var(--t-xl);
+  margin-top: 2.2em;
+}
+.prose h3 {
+  margin-top: 1.8em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+  margin: 0 0 1.2em;
+}
+.prose li {
+  margin-bottom: 0.45em;
+}
+.prose li::marker {
+  color: var(--mousse);
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--mousse);
+  background: var(--sable-clair);
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  font-size: var(--t-s);
+  color: var(--argile-fonce);
+}
+.ariane li + li::before {
+  content: '/';
+  margin-right: 0.35rem;
+  color: var(--gres);
+}
+.ariane a {
+  color: inherit;
+}
+
+/* ---------- Bandeau démo ---------- */
+.bandeau-demo {
+  background: var(--encre);
+  color: var(--sable-clair);
+  font-size: var(--t-xs);
+  text-align: center;
+  padding: 0.45rem var(--gouttiere);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

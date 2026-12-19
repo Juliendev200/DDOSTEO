@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Ariane from '../components/Ariane.astro';
+import BandeauRdv from '../components/BandeauRdv.astro';
+import { site, nomComplet } from '../config/site';
+import { photos } from '../lib/outils';
+import { urlAbsolue, ids } from '../lib/schema';
+
+const p = site.praticien;
+const ville = site.cabinet.ville;
+const ariane = [{ nom: 'Le praticien', chemin: '/le-praticien/' }];
+const profil = {
+  '@type': 'ProfilePage',
+  '@id': `${urlAbsolue('/le-praticien/')}#page`,
+  url: urlAbsolue('/le-praticien/'),
+  name: `${nomComplet}, ostéopathe à ${ville}`,
+  mainEntity: { '@id': ids.praticien },
+};
+---
+
+<Base
+  title={`${nomComplet}, ostéopathe à ${ville} : parcours`}
+  description={`Parcours, formations et approche de ${nomComplet}, ${p.titre} à ${ville} (${site.cabinet.departementNumero}). Des soins doux pour tous les âges, en lien avec votre médecin.`}
+  ariane={ariane}
+  schema={[profil]}
+>
+  <section class="section">
+    <div class="conteneur grille">
+      <div>
+        <Ariane miettes={ariane} />
+        <h1>{nomComplet}, ostéopathe à {ville}</h1>
+        <div class="prose">
+          <p class="chapo">
+            J’ai choisi l’ostéopathie pour une raison simple : aider les gens à se sentir mieux dans leur corps, avec les mains et avec du temps. Au cabinet de {ville}, je reçois aussi bien des nourrissons que des sportifs, des femmes enceintes ou des
+            personnes âgées.
+          </p>
+
+          <h2>Mon parcours</h2>
+          <p>
+            Diplômé en {p.anneeDiplome} après cinq années de formation dans un {p.ecole}, j’ai complété ma formation initiale par plusieurs formations continues, pour adapter ma pratique à chaque âge et à chaque situation :
+          </p>
+          <ul>{p.formations.map((f) => <li>{f}</li>)}</ul>
+          <p>Numéro d’enregistrement professionnel (RPPS) : {p.numeroRpps}.</p>
+
+          <h2>Ma façon de travailler</h2>
+          <p>
+            Chaque séance commence par un échange. J’ai besoin de comprendre comment la douleur est apparue, ce qui la soulage, mais aussi votre quotidien : travail, sport, sommeil, stress. C’est souvent là que se trouvent les clés.
+          </p>
+          <p>
+            J’utilise des techniques variées, des plus douces aux plus structurelles, choisies selon votre âge, votre état du jour et ce avec quoi vous êtes à l’aise. Je vous explique ce que je fais, et rien n’est réalisé sans votre accord.
+          </p>
+
+          <h2>Mes engagements</h2>
+          <ul>
+            <li><strong>Vous orienter vers un médecin</strong> dès qu’un symptôme le justifie : l’ostéopathie complète le suivi médical, elle ne le remplace pas.</li>
+            <li><strong>Respecter la réglementation</strong>, notamment l’avis médical préalable pour les nourrissons de moins de 6 mois et les manipulations du cou.</li>
+            <li><strong>Ne jamais imposer de forfait</strong> ni de nombre de séances : nous faisons le point à chaque fois.</li>
+            <li><strong>Des tarifs clairs</strong>, affichés à l’avance, et une facture pour votre mutuelle.</li>
+            <li><strong>Le secret professionnel</strong> sur tout ce que vous me confiez.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="photo">
+        <Image src={photos.portrait} alt={`Portrait de ${nomComplet}, ostéopathe à ${ville}`} widths={[360, 540, 720]} sizes="(min-width: 64rem) 360px, 100vw" />
+        <Image src={photos.cabinet} alt={`Salle de consultation du cabinet d’ostéopathie de ${ville}`} widths={[360, 540, 720]} sizes="(min-width: 64rem) 360px, 100vw" />
+      </div>
+    </div>
+  </section>
+  <BandeauRdv emplacement="praticien" titre={`Prendre rendez-vous avec ${p.prenom}`} />
+</Base>
+
+<style>
+  .grille {
+    display: grid;
+    gap: 3rem;
+  }
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+  .chapo {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    line-height: 1.45;
+  }
+  .photo {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .photo :global(img) {
+    width: 100%;
+    border-radius: var(--rayon);
+    object-fit: cover;
+  }
+  .photo :global(img:first-child) {
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--rayon) var(--rayon);
+  }
+  .photo :global(img:last-child) {
+    aspect-ratio: 3 / 2;
+  }
+  @media (min-width: 64rem) {
+    .grille {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 5rem;
+    }
+    .photo {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>

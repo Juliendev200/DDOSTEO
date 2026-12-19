@@ -1,0 +1,79 @@
+---
+interface Props {
+  questions: readonly { q: string; a: string }[];
+  titre?: string;
+  id?: string;
+}
+const { questions, titre = 'Questions fréquentes', id = 'faq' } = Astro.props;
+---
+
+<section class="faq" aria-labelledby={`${id}-titre`} id={id}>
+  <h2 id={`${id}-titre`}>{titre}</h2>
+  <div class="faq__liste">
+    {
+      questions.map((f) => (
+        <details>
+          <summary>
+            <h3>{f.q}</h3>
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    max-width: 50rem;
+  }
+  .faq__liste {
+    border-top: 1px solid var(--gres);
+  }
+  details {
+    border-bottom: 1px solid var(--gres);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h3 {
+    margin: 0;
+    font-size: var(--t-m);
+    font-family: var(--sans);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  summary::after {
+    content: '+';
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--mousse);
+    border-radius: 50%;
+    color: var(--mousse);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  details[open] summary::after {
+    content: '–';
+  }
+  summary:hover h3 {
+    color: var(--mousse);
+  }
+  details p {
+    margin: 0 0 1.3rem;
+    max-width: var(--mesure);
+    color: var(--argile-fonce);
+  }
+</style>

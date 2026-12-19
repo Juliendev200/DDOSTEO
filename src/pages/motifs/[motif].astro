@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ariane from '../../components/Ariane.astro';
+import Icone from '../../components/Icone.astro';
+import Alerte from '../../components/Alerte.astro';
+import Faq from '../../components/Faq.astro';
+import Avis from '../../components/Avis.astro';
+import ListeMotifs from '../../components/ListeMotifs.astro';
+import BandeauRdv from '../../components/BandeauRdv.astro';
+import { site, lienRdv, telHref, prixMin } from '../../config/site';
+import { photos, dateFr } from '../../lib/outils';
+import { pageFaq } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const motifs = await getCollection('motifs');
+  return motifs.map((motif) => ({ params: { motif: motif.id }, props: { motif } }));
+}
+
+interface Props {
+  motif: CollectionEntry<'motifs'>;
+}
+const { motif } = Astro.props;
+const { Content } = await render(motif);
+const d = motif.data;
+const chemin = `/motifs/${motif.id}/`;
+const articlesLies = (await getCollection('blog', (a) => a.data.motif.id === motif.id)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const ariane = [
+  { nom: 'Motifs de consultation', chemin: '/motifs/' },
+  { nom: d.nom, chemin },
+];
+---
+
+<Base title={d.title} description={d.description} ariane={ariane} schema={d.faq.length ? [pageFaq(d.faq, chemin)] : []}>
+  <section class="tete">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <h1>{d.h1}</h1>
+      <p class="tete__resume">{d.resume}</p>
+      <div class="actions">
+        <a class="btn" href={lienRdv(`motif-${motif.id}`)} rel="noopener" target="_blank"><Icone nom="calendrier" />Prendre rendez-vous</a>
+        <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="conteneur corps">
+    <article class="prose">
+      <Content />
+      <Alerte points={d.alertes} />
+    </article>
+
+    <aside class="encart" aria-label="En pratique">
+      <Image src={photos[d.photo]} alt={d.photoAlt} widths={[400, 640]} sizes="(min-width: 64rem) 320px, 100vw" />
+      <div class="encart__texte">
+        <p class="encart__titre">En pratique</p>
+        <ul>
+          <li>Séance de {site.duree}</li>
+          <li>À partir de {prixMin} €</li>
+          <li>Sans ordonnance</li>
+          <li>{site.cabinet.ville} ({site.cabinet.codePostal})</li>
+        </ul>
+        <a class="btn" href={lienRdv(`motif-${motif.id}-encart`)} rel="noopener" target="_blank">Réserver un créneau</a>
+        <p class="encart__lien"><a href="/infos-pratiques/">Tarifs, remboursement et accès</a></p>
+      </div>
+    </aside>
+  </div>
+
+  {
+    d.faq.length > 0 && (
+      <section class="section section--sable">
+        <div class="conteneur">
+          <Faq questions={d.faq} titre={`Vos questions : ${d.nom.toLowerCase()}`} />
+        </div>
+      </section>
+    )
+  }
+
+  <Avis nombre={3} motif={motif.id} titre="Ils sont venus au cabinet" />
+
+  {
+    articlesLies.length > 0 && (
+      <section class="section section--sable" aria-labelledby="titre-lies">
+        <div class="conteneur">
+          <h2 id="titre-lies">Pour aller plus loin</h2>
+          <ul class="lies">
+            {articlesLies.map((a) => (
+              <li>
+                <a href={`/blog/${a.id}/`}>{a.data.h1 ?? a.data.title}</a>
+                <span>{dateFr(a.data.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="titre-autres">
+    <div class="conteneur">
+      <h2 id="titre-autres">Les autres motifs de consultation</h2>
+      <ListeMotifs sauf={motif.id} />
+    </div>
+  </section>
+
+  <BandeauRdv emplacement={`motif-${motif.id}-bas`} />
+</Base>
+
+<style>
+  .tete {
+    background: var(--sable-clair);
+    padding-block: 2rem clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .tete h1 {
+    font-size: var(--t-3xl);
+    max-width: 22ch;
+    line-height: 1.08;
+  }
+  .tete__resume {
+    font-size: var(--t-l);
+    font-family: var(--serif);
+    color: var(--argile-fonce);
+    max-width: 40rem;
+    margin-bottom: 1.6rem;
+  }
+  .corps {
+    display: grid;
+    gap: 3rem;
+    padding-block: var(--espace-section);
+  }
+  .encart {
+    align-self: start;
+    background: var(--sable-clair);
+    border-radius: var(--rayon);
+    overflow: hidden;
+  }
+  .encart :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .encart__texte {
+    padding: 1.3rem 1.4rem 1.5rem;
+  }
+  .encart__titre {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .encart ul {
+    padding-left: 1.1rem;
+    margin: 0 0 1.2rem;
+  }
+  .encart .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .encart__lien {
+    margin: 0.9rem 0 0;
+    font-size: var(--t-s);
+    text-align: center;
+  }
+  .lies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 48rem;
+  }
+  .lies li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--gres);
+  }
+  .lies a {
+    font-family: var(--serif);
+    font-size: var(--t-l);
+    font-weight: 600;
+  }
+  .lies span {
+    color: var(--argile);
+    font-size: var(--t-s);
+  }
+  @media (min-width: 64rem) {
+    .corps {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 4.5rem;
+    }
+    .encart {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>

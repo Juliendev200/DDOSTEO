@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  /** Motif à exclure (page en cours). */
+  sauf?: string;
+  niveauTitre?: 'h2' | 'h3';
+}
+const { sauf, niveauTitre = 'h3' } = Astro.props;
+const Titre = niveauTitre;
+const motifs = (await getCollection('motifs')).filter((m) => m.id !== sauf).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<ul class="motifs">
+  {
+    motifs.map((m) => (
+      <li>
+        <Titre class="motifs__nom">
+          <a href={`/motifs/${m.id}/`}>{m.data.nom}</a>
+        </Titre>
+        <p>{m.data.resume}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .motifs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0 2.5rem;
+  }
+  .motifs li {
+    position: relative;
+    padding: 1.3rem 0 1.4rem;
+    border-top: 1px solid var(--gres);
+  }
+  .motifs__nom {
+    font-size: var(--t-l);
+    margin: 0 0 0.35rem;
+  }
+  .motifs__nom a {
+    color: var(--encre);
+    text-decoration: none;
+  }
+  /* Toute la zone est cliquable */
+  .motifs__nom a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .motifs li:hover .motifs__nom a {
+    color: var(--mousse);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .motifs p {
+    margin: 0;
+    color: var(--argile);
+  }
+</style>

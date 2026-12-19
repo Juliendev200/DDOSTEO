@@ -1,0 +1,60 @@
+# Site vitrine – Alexandre Lefebvre, ostéopathe
+
+Site statique construit avec [Astro](https://astro.build), pensé pour le référencement local (« ostéopathe + ville », « motif + ville »).
+
+> ⚠️ **Version de démonstration** : coordonnées, avis, parcours et photos sont **fictifs**.
+> Tant que `demo: true` dans `src/config/site.ts`, un bandeau l'indique et toutes les pages sont en `noindex`.
+
+## Lancer le site en local
+
+Prérequis : **Node.js 22.23.4 ou plus récent** (exigé par Astro 7).
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # génère le site dans dist/
+npm run preview   # sert dist/ en local
+```
+
+## Où modifier quoi
+
+| Quoi | Où |
+|---|---|
+| Nom, adresse, téléphone, horaires, tarifs, communes, liens Doctolib et Google | `src/config/site.ts` (un seul fichier, réutilisé partout, y compris dans le JSON-LD) |
+| Avis Google affichés | `src/data/avis.ts` |
+| Pages motifs (7) | `src/content/motifs/*.md` |
+| Articles de blog (6) | `src/content/blog/*.md` |
+| Photos | `src/assets/photos/` (remplacer les fichiers en gardant les mêmes noms) |
+| Image de partage, logo, favicons | `public/` (régénérables avec `node scripts/generer-visuels.mjs`) |
+| Couleurs et typographie | `src/styles/global.css` |
+
+Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` ≤ 60 caractères, `description` ≤ 160 caractères, FAQ…). Le build échoue si une limite est dépassée.
+
+## Ce qui est en place pour le SEO
+
+- Title « mot-clé + ville » et meta description propres à chaque page, URL canonique, Open Graph.
+- Une page par motif de consultation + une page « Communes desservies » (pas de pages satellites).
+- Données structurées : `MedicalBusiness` complet (adresse avec code postal, GPS, horaires, tarifs, `sameAs`, `areaServed`), `Person`, `WebSite` (nom du site affiché par Google), `BreadcrumbList`, `Article`, `FAQPage`. Les avis ne sont volontairement pas balisés (Google n'affiche pas d'étoiles pour les avis publiés sur son propre site).
+- Maillage interne : articles → page motif, pages motifs entre elles, fil d'Ariane.
+- `sitemap-index.xml` et `robots.txt` générés automatiquement, pages légales exclues et en `noindex`.
+- Performance : HTML statique, quasi aucun JavaScript, images converties en WebP avec dimensions, polices hébergées sur le site.
+- Aucun cookie, aucun traceur : pas de bandeau de consentement.
+- Typographie française (espaces insécables avant « : ; ? ! ») appliquée automatiquement (`src/middleware.ts`).
+- Liens de rendez-vous avec paramètres UTM (`utm_content` = emplacement du bouton).
+
+## Avant la mise en ligne
+
+1. Remplacer toutes les données de `src/config/site.ts` par les vraies, puis passer `demo` à `false`.
+2. Mettre l'adresse définitive du site dans `src/config/site.ts` (`url`). `astro.config.mjs` la reprend automatiquement.
+3. Remplacer les avis fictifs de `src/data/avis.ts` par de vrais avis Google (même note et même nombre que sur la fiche).
+4. Remplacer les photos de `src/assets/photos/` et regénérer `public/og.jpg` avec une vraie photo.
+5. Compléter les mentions légales (SIRET, RPPS, hébergeur, médiateur) et faire relire les textes par Alexandre.
+6. Après la mise en ligne : déclarer le site dans Google Search Console, envoyer le sitemap, et lier le site depuis la fiche Google Business Profile.
+
+## Déploiement sur Cloudflare Pages
+
+- Commande de build : `npm run build`
+- Dossier de sortie : `dist`
+- Variable d'environnement : `NODE_VERSION` = `22` (ou laisser le fichier `.nvmrc`)
+
+Les en-têtes de sécurité et de cache sont dans `public/_headers`.
