@@ -1,10 +1,11 @@
 ---
 title: "Ostéopathe stress et tensions à Vert-le-Petit"
 description: "Épaules nouées, mâchoire serrée, sommeil agité par le stress ? À Vert-le-Petit, une séance d’ostéopathie douce pour relâcher les tensions du corps."
-h1: "Stress et tensions du corps : relâcher la pression avec l’ostéopathie"
+h1: "Stress et tensions du corps : relâcher la pression à Vert-le-Petit"
 nom: "Stress et tensions"
 resume: "Épaules nouées, mâchoire serrée, souffle court : relâcher les tensions physiques que le stress entretient."
 ordre: 3
+maj: 2026-12-28
 photo: "cabinet"
 photoAlt: "Salle de consultation calme et lumineuse du cabinet d’ostéopathie"
 alertes:

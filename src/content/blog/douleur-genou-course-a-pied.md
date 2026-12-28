@@ -2,7 +2,14 @@
 title: "Douleur au genou en course à pied : comprendre et prévenir"
 description: "Douleur devant, sur le côté ou sous la rotule quand vous courez ? Les causes les plus fréquentes chez le coureur, ce qu’il faut faire et quand consulter."
 date: 2026-11-17
+maj: 2026-12-28
 motif: "sportifs"
+image: "genou.png"
+imageAlt: "Coureur en pleine foulée sur un chemin, le genou mis en évidence"
+sources:
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Douleurs du genou : que faire et quand consulter ?"
+    url: "https://www.ameli.fr/assure/sante/themes/gonalgie/que-faire-cas-faut-consulter"
 faq:
   - q: "Faut-il arrêter complètement de courir ?"
     a: "Pas toujours. Réduire la distance, l’intensité et les descentes suffit souvent, tant que la douleur reste légère pendant la course et ne s’aggrave pas le lendemain. Une douleur qui augmente en courant impose de s’arrêter."
@@ -57,4 +64,4 @@ Le bilan s’intéresse à toute la chaîne : pied, cheville, genou, hanche, bas
 - **Alternez les terrains** : chemins, pistes, bitume.
 - **Soignez votre récupération** : sommeil, hydratation, jours de repos.
 
-Courir avec un genou douloureux n’est pas une fatalité. Retrouvez la prise en charge des [sportifs au cabinet de Vert-le-Petit](/motifs/sportifs/).
+Dans la plupart des cas, un genou qui se plaint demande surtout de doser autrement l’entraînement. Retrouvez la prise en charge des [sportifs au cabinet de Vert-le-Petit](/motifs/sportifs/).

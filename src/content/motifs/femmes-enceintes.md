@@ -1,10 +1,11 @@
 ---
 title: "Ostéopathe femme enceinte à Vert-le-Petit"
 description: "Douleurs de dos ou de bassin pendant la grossesse, récupération après l’accouchement : votre ostéopathe à Vert-le-Petit adapte chaque séance à votre suivi."
-h1: "Ostéopathie pendant la grossesse et après l’accouchement"
+h1: "Grossesse et après l’accouchement : votre ostéopathe à Vert-le-Petit"
 nom: "Femmes enceintes"
 resume: "Dos, bassin, côtes, sommeil : des soins adaptés à chaque trimestre et après la naissance."
 ordre: 6
+maj: 2026-12-28
 photo: "cabinet"
 photoAlt: "Table de soin avec coussins pour l’installation des femmes enceintes"
 alertes:
@@ -49,4 +50,4 @@ Conformément à la réglementation, l’ostéopathe n’effectue **ni toucher p
 
 ## Au quotidien
 
-Pour dormir, essayez de vous allonger sur le côté avec un coussin entre les genoux. Restez active selon votre forme et les conseils de votre sage-femme : la marche et la natation sont souvent bien tolérées. Après la naissance, alternez les côtés de portage et installez-vous confortablement pour nourrir votre bébé, le dos bien soutenu.
+Pour dormir, essayez de vous allonger sur le côté avec un coussin entre les genoux. Restez active selon votre forme et les conseils de votre sage-femme : la marche et la natation sont souvent bien tolérées. Après la naissance, alternez les côtés de portage et installez-vous confortablement pour nourrir votre bébé, le dos bien soutenu. Nous détaillons [sept gestes contre le mal de dos pendant la grossesse](/blog/mal-de-dos-grossesse-gestes-qui-soulagent/).

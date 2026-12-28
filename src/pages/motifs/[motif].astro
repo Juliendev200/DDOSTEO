@@ -11,7 +11,7 @@ import ListeMotifs from '../../components/ListeMotifs.astro';
 import BandeauRdv from '../../components/BandeauRdv.astro';
 import { site, lienRdv, telHref, prixMin } from '../../config/site';
 import { photos, dateFr } from '../../lib/outils';
-import { pageFaq } from '../../lib/schema';
+import { pageFaq, service } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const motifs = await getCollection('motifs');
@@ -30,9 +30,10 @@ const ariane = [
   { nom: 'Motifs de consultation', chemin: '/motifs/' },
   { nom: d.nom, chemin },
 ];
+const schema = [service({ nom: d.nom, description: d.description, chemin }), ...(d.faq.length ? [pageFaq(d.faq, chemin)] : [])];
 ---
 
-<Base title={d.title} description={d.description} ariane={ariane} schema={d.faq.length ? [pageFaq(d.faq, chemin)] : []}>
+<Base title={d.title} description={d.description} ariane={ariane} schema={schema}>
   <section class="tete">
     <div class="conteneur">
       <Ariane miettes={ariane} />

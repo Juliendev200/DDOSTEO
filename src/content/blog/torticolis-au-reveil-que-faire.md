@@ -1,8 +1,18 @@
 ---
-title: "Torticolis au réveil : que faire et quand consulter ?"
+title: "Torticolis au réveil : les bons gestes, étape par étape"
 description: "Cou bloqué au réveil ? Les gestes qui soulagent, ceux à éviter et les signes qui doivent faire consulter un médecin, par un ostéopathe de Vert-le-Petit."
 date: 2026-12-15
+maj: 2026-12-28
 motif: "cervicales-torticolis"
+image: "torticolis.png"
+imageAlt: "Buste vu de face, la tête tournant doucement d’un côté puis de l’autre"
+sources:
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Douleur du cou, torticolis : que faire et quand consulter ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/que-faire-quand-consulter"
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Comment ne pas avoir mal au cou ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/prevention"
 faq:
   - q: "Faut-il mettre du chaud ou du froid sur un torticolis ?"
     a: "Plutôt du chaud. La chaleur aide les muscles contractés à se relâcher : bouillotte, douche chaude, patch chauffant. Le froid est surtout utile après un choc, ce qui n’est pas le cas d’un torticolis du réveil."
@@ -10,7 +20,7 @@ faq:
     a: "Souvent oui, si la douleur le permet et que votre travail ne demande pas de conduire avec une rotation du cou limitée. Faites des pauses et bougez doucement la nuque régulièrement."
 ---
 
-Vous ouvrez les yeux, vous voulez tourner la tête vers le réveil… et le cou refuse. Une douleur vive vous traverse la nuque, et vous voilà obligé de tourner tout le buste pour regarder sur le côté. Le torticolis du réveil est impressionnant, mais il est le plus souvent bénin et passe en quelques jours. Voici comment le traverser au mieux.
+La veille, tout allait bien. Ce matin, impossible de regarder par la fenêtre sans grimacer. Le torticolis du réveil surprend toujours, mais il est le plus souvent bénin et passe en quelques jours. En attendant, certains gestes aident vraiment, et d’autres prolongent l’épisode. Voici comment faire le tri.
 
 ## Pourquoi le cou se bloque pendant la nuit
 

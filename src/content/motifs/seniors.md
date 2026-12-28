@@ -1,10 +1,11 @@
 ---
 title: "Ostéopathe pour seniors à Vert-le-Petit"
 description: "Raideurs, arthrose, gêne pour marcher ou jardiner : à Vert-le-Petit, des séances d’ostéopathie douces et adaptées pour rester mobile après 60 ans."
-h1: "Ostéopathie après 60 ans : garder de la mobilité au quotidien"
+h1: "Ostéopathie après 60 ans : rester mobile à Vert-le-Petit"
 nom: "Seniors"
 resume: "Raideurs, arthrose, épaules qui coincent : des soins doux pour rester mobile et autonome."
 ordre: 7
+maj: 2026-12-28
 photo: "facade"
 photoAlt: "Entrée de plain-pied du cabinet d’ostéopathie de Vert-le-Petit"
 alertes:
@@ -46,4 +47,4 @@ L’ostéopathie ne remplace ni le suivi médical ni l’activité physique, qui
 
 ## Au quotidien
 
-Marchez un peu chaque jour, à votre rythme. Quelques mouvements doux le matin, avant de vous lever, aident à dérouiller les articulations. Pensez aussi à sécuriser votre logement (tapis, éclairage la nuit) pour limiter le risque de chute.
+Marchez un peu chaque jour, à votre rythme. Quelques mouvements doux le matin, avant de vous lever, aident à dérouiller les articulations. Pensez aussi à sécuriser votre logement (tapis, éclairage la nuit) pour limiter le risque de chute : voici [huit réflexes simples](/blog/prevenir-chutes-apres-65-ans/).

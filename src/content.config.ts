@@ -22,13 +22,15 @@ const motifs = defineCollection({
     photoAlt: z.string(),
     /** Signes qui imposent de consulter d'abord un médecin (affichés dans un encadré). */
     alertes: z.array(z.string()).min(1),
+    /** Date de dernière modification (sitemap). */
+    maj: z.coerce.date(),
     faq,
   }),
 });
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(60),
     h1: z.string().optional(),
     description: z.string().max(160),
@@ -36,6 +38,11 @@ const blog = defineCollection({
     maj: z.coerce.date().optional(),
     /** Page motif vers laquelle l'article renvoie. */
     motif: reference('motifs'),
+    /** Fichier de src/assets/articles/ : affiché en tête d'article et utilisé pour les partages. */
+    image: z.string().transform((f) => `../../assets/articles/${f}`).pipe(image()),
+    imageAlt: z.string(),
+    /** Sources officielles affichées en fin d'article (HAS, ameli, INRS…). */
+    sources: z.array(z.object({ titre: z.string(), editeur: z.string(), url: z.url() })).min(1),
     faq,
   }),
 });

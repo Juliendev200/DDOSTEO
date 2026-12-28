@@ -23,20 +23,23 @@ npm run preview   # sert dist/ en local
 | Nom, adresse, téléphone, horaires, tarifs, communes, liens Doctolib et Google | `src/config/site.ts` (un seul fichier, réutilisé partout, y compris dans le JSON-LD) |
 | Avis Google affichés | `src/data/avis.ts` |
 | Pages motifs (7) | `src/content/motifs/*.md` |
-| Articles de blog (6) | `src/content/blog/*.md` |
+| Articles de blog (9) | `src/content/blog/*.md` |
+| Images des articles | `src/assets/articles/` (dessins régénérables avec `npm run illustrations`, remplaçables par des photos 1200 × 630) |
 | Photos | `src/assets/photos/` (remplacer les fichiers en gardant les mêmes noms) |
 | Image de partage, logo, favicons | `public/` (régénérables avec `node scripts/generer-visuels.mjs`) |
 | Couleurs et typographie | `src/styles/global.css` |
 
-Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` ≤ 60 caractères, `description` ≤ 160 caractères, FAQ…). Le build échoue si une limite est dépassée.
+Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` ≤ 60 caractères, `description` ≤ 160 caractères, FAQ, `maj` = date de dernière modification… Un article doit aussi avoir une `image`, son `imageAlt` et au moins une source). Le build échoue si une limite est dépassée.
 
 ## Ce qui est en place pour le SEO
 
 - Title « mot-clé + ville » et meta description propres à chaque page, URL canonique, Open Graph.
 - Une page par motif de consultation + une page « Communes desservies » (pas de pages satellites).
-- Données structurées : `MedicalBusiness` complet (adresse avec code postal, GPS, horaires, tarifs, `sameAs`, `areaServed`), `Person`, `WebSite` (nom du site affiché par Google), `BreadcrumbList`, `Article`, `FAQPage`. Les avis ne sont volontairement pas balisés (Google n'affiche pas d'étoiles pour les avis publiés sur son propre site).
+- Données structurées : `MedicalBusiness` complet (adresse avec code postal, GPS, horaires, tarifs, `sameAs`, `areaServed`), `Person`, `WebSite` (nom du site affiché par Google), `Service` (un par motif), `BreadcrumbList`, `Article` (avec ses sources), `FAQPage`. Les avis ne sont volontairement pas balisés (Google n'affiche pas d'étoiles pour les avis publiés sur son propre site).
 - Maillage interne : articles → page motif, pages motifs entre elles, fil d'Ariane.
-- `sitemap-index.xml` et `robots.txt` générés automatiquement, pages légales exclues et en `noindex`.
+- `sitemap-index.xml` et `robots.txt` générés automatiquement, pages légales exclues et en `noindex`. Les motifs et les articles y ont leur date de modification (`maj`, sinon `date`).
+- Chaque article a sa propre image de partage et cite des sources officielles (HAS, ameli, INRS…).
+- Adresses `*.pages.dev` en `noindex` (`public/_headers`) : seul le vrai domaine est indexé.
 - Performance : HTML statique, quasi aucun JavaScript, images converties en WebP avec dimensions, polices hébergées sur le site.
 - Aucun cookie, aucun traceur : pas de bandeau de consentement.
 - Typographie française (espaces insécables avant « : ; ? ! ») appliquée automatiquement (`src/middleware.ts`).
@@ -48,8 +51,10 @@ Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` �
 2. Mettre l'adresse définitive du site dans `src/config/site.ts` (`url`). `astro.config.mjs` la reprend automatiquement.
 3. Remplacer les avis fictifs de `src/data/avis.ts` par de vrais avis Google (même note et même nombre que sur la fiche).
 4. Remplacer les photos de `src/assets/photos/` et regénérer `public/og.jpg` avec une vraie photo.
-5. Compléter les mentions légales (SIRET, RPPS, hébergeur, médiateur) et faire relire les textes par Alexandre.
-6. Après la mise en ligne : déclarer le site dans Google Search Console, envoyer le sitemap, et lier le site depuis la fiche Google Business Profile.
+5. Compléter les mentions légales (SIRET, RPPS, hébergeur, médiateur) et faire relire **tous** les textes par Alexandre, en priorité les 3 articles grossesse, bébé et seniors.
+6. Remplacer « Vert-le-Petit » par la vraie ville dans `src/content/` (titres et textes), et mettre les dates des articles à leur vraie date de publication.
+7. Dans Cloudflare, rediriger l'adresse sans `www` vers celle avec `www` (ou l'inverse) : une seule doit répondre, la même que `url`.
+8. Après la mise en ligne : déclarer le site dans Google Search Console, envoyer le sitemap, et lier le site depuis la fiche Google Business Profile.
 
 ## Déploiement sur Cloudflare Pages
 

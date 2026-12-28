@@ -1,0 +1,36 @@
+---
+interface Props {
+  sources: readonly { titre: string; editeur: string; url: string }[];
+}
+const { sources } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="titre-sources">
+  <h2 id="titre-sources">Sources</h2>
+  <ul>
+    {
+      sources.map((s) => (
+        <li>
+          {s.editeur}, <a href={s.url} rel="noopener" target="_blank">{s.titre}</a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .sources {
+    max-width: var(--mesure);
+    font-size: var(--t-s);
+  }
+  h2 {
+    font-size: var(--t-l);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  li {
+    margin-bottom: 0.4em;
+  }
+</style>

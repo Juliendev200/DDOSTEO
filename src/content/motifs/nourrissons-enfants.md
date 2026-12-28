@@ -5,6 +5,7 @@ h1: "Ostéopathie pour les bébés et les enfants à Vert-le-Petit"
 nom: "Nourrissons et enfants"
 resume: "Un accompagnement très doux pour les tout-petits et les enfants, en lien avec le suivi pédiatrique."
 ordre: 5
+maj: 2026-12-28
 photo: "cabinet"
 photoAlt: "Espace de consultation adapté aux bébés et aux enfants"
 alertes:
@@ -45,4 +46,4 @@ Vous restez avec votre enfant pendant toute la séance. Bébé est installé sur
 
 ## Au quotidien
 
-Variez les positions de votre bébé quand il est éveillé, y compris sur le ventre sous votre surveillance, et alternez le côté où vous le portez et où vous lui donnez à boire. Pour le sommeil, le couchage sur le dos reste la règle.
+Variez les positions de votre bébé quand il est éveillé, y compris sur le ventre sous votre surveillance, et alternez le côté où vous le portez et où vous lui donnez à boire. Pour le sommeil, le couchage sur le dos reste la règle. Pour aller plus loin, lisez [les bons gestes contre la tête plate](/blog/tete-plate-bebe-bons-gestes/).

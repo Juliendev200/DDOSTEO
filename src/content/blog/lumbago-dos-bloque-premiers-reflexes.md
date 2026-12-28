@@ -2,7 +2,17 @@
 title: "Dos bloqué : les premiers réflexes face à un lumbago"
 description: "Lumbago, dos bloqué après un effort ou un geste banal : comment se soulager, se lever sans douleur et savoir quand consulter. Conseils d’ostéopathe."
 date: 2026-12-08
+maj: 2026-12-28
 motif: "mal-de-dos-lumbago"
+image: "lumbago.png"
+imageAlt: "Personne allongée sur le dos, les jambes posées sur une chaise, genoux et hanches pliés"
+sources:
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Mal de dos : le bon traitement, c’est le mouvement !"
+    url: "https://www.ameli.fr/assure/sante/themes/lombalgie-aigue/traitement-prevention"
+  - editeur: "Haute Autorité de santé"
+    titre: "Prise en charge du patient présentant une lombalgie commune"
+    url: "https://www.has-sante.fr/jcms/c_2961499/fr/prise-en-charge-du-patient-presentant-une-lombalgie-commune"
 faq:
   - q: "Faut-il porter une ceinture lombaire ?"
     a: "Elle peut rassurer quelques heures, pour un trajet ou une tâche précise. Portée en continu, elle limite les mouvements du dos et peut ralentir la récupération."
@@ -10,11 +20,11 @@ faq:
     a: "Progressivement, dès que la douleur le permet : la marche dès les premiers jours, puis la natation ou le vélo. Les sports avec sauts, port de charges ou torsions attendront que vous puissiez bouger le dos sans appréhension."
 ---
 
-Il suffit parfois d’un geste anodin : ramasser une chaussette, sortir un sac du coffre, se pencher au-dessus du lavabo. Une douleur fulgurante dans le bas du dos, et chaque mouvement devient une négociation. Le lumbago, ou lombalgie aiguë, est l’une des douleurs les plus fréquentes qui soient. La bonne nouvelle : dans l’immense majorité des cas, il n’est pas grave et il passe. Voici comment l’aider à passer plus vite.
+Hier, vous avez taillé la haie ou déplacé un meuble. Aujourd’hui, vous traversez le salon à petits pas, une main sur les reins. Le lumbago, ou lombalgie aiguë, est l’une des douleurs les plus fréquentes qui soient. La bonne nouvelle : dans l’immense majorité des cas, il n’est pas grave et il passe. Voici comment l’aider à passer plus vite.
 
 ## Que se passe-t-il dans le dos ?
 
-Le plus souvent, la douleur vient d’une contracture des muscles du bas du dos, qui se crispent pour protéger la zone après une contrainte inhabituelle. Cette contracture limite les mouvements et entretient la douleur. Le geste déclencheur n’est que la goutte d’eau : fatigue, position assise prolongée, stress ou manque d’activité préparent souvent le terrain.
+Le plus souvent, la douleur vient d’une contracture des muscles du bas du dos, qui se crispent pour protéger la zone après une contrainte inhabituelle. Cette contracture limite les mouvements et entretient la douleur. Le dernier mouvement n’explique pas tout : fatigue, longues journées assises, stress ou manque d’activité avaient souvent préparé le terrain.
 
 ## Les 48 premières heures
 

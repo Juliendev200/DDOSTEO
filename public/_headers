@@ -7,3 +7,10 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Adresses techniques de Cloudflare Pages : jamais dans Google, seul le vrai domaine doit être indexé
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

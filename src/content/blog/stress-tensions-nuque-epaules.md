@@ -2,7 +2,17 @@
 title: "Stress : pourquoi il s’installe dans la nuque et les épaules"
 description: "Épaules nouées, mâchoire serrée, maux de tête en fin de journée : comprendre comment le stress crispe le corps, et quatre habitudes pour relâcher la pression."
 date: 2026-11-24
+maj: 2026-12-28
 motif: "stress-tensions"
+image: "stress.png"
+imageAlt: "Personne assise en tailleur, une main sur le ventre, en train de respirer lentement"
+sources:
+  - editeur: "INRS"
+    titre: "Stress au travail : effets sur la santé"
+    url: "https://www.inrs.fr/risques/stress/effets-sante.html"
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Douleur du cou, torticolis : que faire et quand consulter ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/que-faire-quand-consulter"
 faq:
   - q: "Les maux de tête peuvent-ils venir de la nuque ?"
     a: "Oui, les céphalées dites de tension sont fréquentes et souvent associées à des muscles du cou et des épaules crispés. Un mal de tête brutal, très intense ou inhabituel doit en revanche faire consulter un médecin sans attendre."

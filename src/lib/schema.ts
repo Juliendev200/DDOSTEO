@@ -99,7 +99,21 @@ export function pageFaq(faq: readonly { q: string; a: string }[], chemin: string
   };
 }
 
-export function article(opts: { titre: string; description: string; chemin: string; date: Date; maj?: Date; image: string; mots: number }) {
+/** Un motif de consultation, décrit comme un service du cabinet. */
+export function service(opts: { nom: string; description: string; chemin: string }) {
+  return {
+    '@type': 'Service',
+    '@id': `${urlAbsolue(opts.chemin)}#service`,
+    name: `Ostéopathie : ${opts.nom.toLowerCase()}`,
+    serviceType: 'Ostéopathie',
+    description: opts.description,
+    url: urlAbsolue(opts.chemin),
+    provider: { '@id': ids.cabinet },
+    areaServed: [site.cabinet.ville, ...site.communes].map((name) => ({ '@type': 'City', name })),
+  };
+}
+
+export function article(opts: { titre: string; description: string; chemin: string; date: Date; maj?: Date; image: string; mots: number; sources?: readonly { titre: string; editeur: string; url: string }[] }) {
   return {
     '@type': 'Article',
     '@id': `${urlAbsolue(opts.chemin)}#article`,
@@ -110,6 +124,9 @@ export function article(opts: { titre: string; description: string; chemin: stri
     dateModified: (opts.maj ?? opts.date).toISOString(),
     image: urlAbsolue(opts.image),
     wordCount: opts.mots,
+    ...(opts.sources?.length && {
+      citation: opts.sources.map((s) => ({ '@type': 'WebPage', name: s.titre, url: s.url, publisher: { '@type': 'Organization', name: s.editeur } })),
+    }),
     inLanguage: 'fr-FR',
     author: { '@id': ids.praticien },
     publisher: { '@id': ids.cabinet },

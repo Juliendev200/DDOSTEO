@@ -2,7 +2,17 @@
 title: "Nuque et écrans : 7 réglages pour votre poste de travail"
 description: "Douleurs de nuque après une journée sur écran ? Sept réglages simples pour votre poste de travail ou de télétravail, et trois mouvements à faire chaque jour."
 date: 2026-12-01
+maj: 2026-12-28
 motif: "cervicales-torticolis"
+image: "ecran.png"
+imageAlt: "Personne assise à son bureau, le haut de l’écran à hauteur des yeux et les pieds à plat"
+sources:
+  - editeur: "INRS"
+    titre: "Travail sur écran : prévention des risques"
+    url: "https://www.inrs.fr/risques/travail-ecran/prevention-risques.html"
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Comment ne pas avoir mal au cou ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/prevention"
 faq:
   - q: "Un écran plus grand est-il meilleur pour la nuque ?"
     a: "Pas forcément. Ce qui compte, c’est sa hauteur et sa distance. Un très grand écran trop proche oblige à tourner la tête en permanence."
@@ -10,7 +20,7 @@ faq:
     a: "Il aide surtout à varier les positions. Rester debout toute la journée n’est pas mieux que rester assis : l’idéal est d’alterner."
 ---
 
-Vous terminez votre journée avec une nuque raide, les épaules qui remontent vers les oreilles, parfois un mal de tête qui part de l’arrière du crâne ? Le travail sur écran est l’une des causes les plus fréquentes de douleurs cervicales que nous voyons au cabinet. Pas parce qu’un écran serait nocif en soi, mais parce qu’il nous fige souvent dans la même position pendant des heures. Quelques réglages et un peu de mouvement changent beaucoup de choses.
+Une réunion en visio, un tableau à finir, trente messages en attente : à 17 heures, vous n’avez presque pas quitté votre chaise, et votre nuque vous le fait savoir. Le travail sur écran est l’une des causes les plus fréquentes de douleurs cervicales que nous voyons au cabinet. Pas parce qu’un écran serait nocif en soi, mais parce qu’il nous fige souvent dans la même position pendant des heures. Quelques réglages et un peu de mouvement changent beaucoup de choses.
 
 ## Pourquoi la nuque souffre devant un écran
 
@@ -34,7 +44,7 @@ La tête pèse lourd, et ce sont les muscles de la nuque qui la tiennent. Quand 
 
 ## Bouger reste le meilleur réglage
 
-Aucune installation ne compense une immobilité de plusieurs heures. Levez-vous au moins une fois par heure, ne serait-ce que pour aller chercher un verre d’eau, téléphoner debout ou faire quelques pas. Et glissez dans la journée ces trois mouvements, à faire lentement, sans forcer et sans douleur :
+Aucune installation ne compense une immobilité de plusieurs heures. L’INRS recommande des pauses actives, idéalement toutes les 30 minutes : téléphonez debout, allez voir un collègue plutôt que de lui écrire, faites le tour de la pièce. Et glissez dans la journée ces trois mouvements, à faire lentement, sans forcer et sans douleur :
 
 - **Le menton rentré** : assis bien droit, reculez doucement le menton comme pour faire un double menton, tenez trois secondes, relâchez. Cinq fois.
 - **Les rotations** : tournez lentement la tête à droite, revenez au centre, puis à gauche. Cinq fois de chaque côté.

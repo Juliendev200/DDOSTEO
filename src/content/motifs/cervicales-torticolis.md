@@ -5,6 +5,7 @@ h1: "Douleurs de nuque et torticolis : consulter un ostéopathe à Vert-le-Petit
 nom: "Cervicales et torticolis"
 resume: "Nuque raide, torticolis au réveil, tensions liées aux écrans : retrouver un cou qui tourne sans douleur."
 ordre: 1
+maj: 2026-12-19
 photo: "seance"
 photoAlt: "Séance d’ostéopathie sur la nuque au cabinet de Vert-le-Petit"
 alertes:

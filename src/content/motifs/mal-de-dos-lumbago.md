@@ -5,6 +5,7 @@ h1: "Mal de dos et lumbago : soulager le bas du dos à Vert-le-Petit"
 nom: "Mal de dos et lumbago"
 resume: "Lumbago, dos bloqué, douleurs lombaires qui reviennent : bouger à nouveau sans appréhension."
 ordre: 2
+maj: 2026-12-19
 photo: "seance"
 photoAlt: "Travail manuel sur le bas du dos pendant une séance d’ostéopathie"
 alertes:

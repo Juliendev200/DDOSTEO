@@ -2,7 +2,17 @@
 title: "Oreiller et sommeil : ce qui compte pour votre nuque"
 description: "Nuque raide au réveil ? Comment choisir la hauteur de votre oreiller selon votre position de sommeil, et les habitudes qui soulagent le cou pendant la nuit."
 date: 2026-11-10
+maj: 2026-12-28
 motif: "cervicales-torticolis"
+image: "oreiller.png"
+imageAlt: "Personne allongée sur le côté, la tête dans l’axe de la colonne grâce à l’oreiller"
+sources:
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Comment ne pas avoir mal au cou ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/prevention"
+  - editeur: "Assurance Maladie (ameli.fr)"
+    titre: "Douleur du cou, torticolis : que faire et quand consulter ?"
+    url: "https://www.ameli.fr/assure/sante/themes/cervicalgie/que-faire-quand-consulter"
 faq:
   - q: "Un oreiller à mémoire de forme est-il indispensable ?"
     a: "Non. Il convient à certaines personnes, pas à d’autres. L’essentiel est la hauteur et le maintien, quel que soit le matériau."
@@ -14,7 +24,7 @@ Nous passons environ un tiers de notre vie à dormir, la tête posée sur un ore
 
 ## Un seul objectif : la tête dans l’axe
 
-Pendant le sommeil, la nuque est bien installée quand la tête reste dans le prolongement de la colonne vertébrale. Ni penchée vers le matelas, ni relevée vers le plafond. Le rôle de l’oreiller est de combler l’espace entre la tête et le matelas, et cet espace dépend surtout de votre position.
+Pendant le sommeil, la nuque est bien installée quand la tête reste dans le prolongement de la colonne vertébrale. Un bon oreiller se contente de porter la tête à cette hauteur, ni plus ni moins. Or cette hauteur n’est pas la même selon que vous dormez sur le côté, sur le dos ou sur le ventre.
 
 ## Quelle hauteur selon votre position ?
 
