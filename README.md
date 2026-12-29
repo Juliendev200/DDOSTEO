@@ -56,6 +56,26 @@ Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` �
 7. Dans Cloudflare, rediriger l'adresse sans `www` vers celle avec `www` (ou l'inverse) : une seule doit répondre, la même que `url`.
 8. Après la mise en ligne : déclarer le site dans Google Search Console, envoyer le sitemap, et lier le site depuis la fiche Google Business Profile.
 
+## Statistiques maison et bilan mensuel
+
+Le site compte ses visites et ses clics de contact, sans cookie, puis envoie un bilan par mail le 1er du mois.
+
+- `src/components/Mesure.astro` : le script des pages (inactif tant que `demo` vaut `true`).
+- `functions/api/mesure.ts` : la collecte, déployée avec le site.
+- `mesure/` : la base (`schema.sql`), les calculs, le mail et le Worker qui l'envoie.
+- `npm run bilan:apercu` : écrit un exemple avec des chiffres fictifs dans `mesure/apercu/bilan.html`.
+
+Mise en route, une seule fois :
+
+1. `npx wrangler d1 create mesures`, puis copier l'identifiant dans `mesure/wrangler.jsonc`.
+2. `npx wrangler d1 execute mesures --remote --config mesure/wrangler.jsonc --file mesure/schema.sql`
+3. Dans le projet Cloudflare Pages, réglages > liaisons : ajouter la base D1 `mesures` sous le nom `MESURES`, puis redéployer.
+4. Dans Cloudflare Email Service, activer le domaine pour l'envoi et ajouter l'adresse d'Alexandre aux destinataires. Il clique sur le lien de vérification qu'il reçoit (l'envoi est gratuit vers les adresses vérifiées).
+5. `npm run bilan:deployer`, puis enregistrer les adresses, qui ne doivent jamais être écrites dans ce dépôt public :
+   `npx wrangler secret put DESTINATAIRES --config mesure/wrangler.jsonc` et `npx wrangler secret put EXPEDITEUR --config mesure/wrangler.jsonc`
+6. Ajouter `?utm_source=fiche-google` au lien du site sur la fiche Google, pour distinguer ces visites.
+7. Passer la grille d'auto-évaluation de la CNIL avant de se dispenser de bandeau.
+
 ## Déploiement sur Cloudflare Pages
 
 - Commande de build : `npm run build`

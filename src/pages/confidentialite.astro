@@ -3,16 +3,19 @@ import Base from '../layouts/Base.astro';
 import { site, nomComplet } from '../config/site';
 ---
 
-<Base title={`Confidentialité | ${nomComplet}, ostéopathe`} description="Politique de confidentialité du site : aucun cookie, aucune mesure d’audience, aucune donnée personnelle collectée." noindex>
+<Base title={`Confidentialité | ${nomComplet}, ostéopathe`} description="Politique de confidentialité du site : aucun cookie, une mesure d’audience anonyme que vous pouvez refuser, aucune publicité." noindex>
   <section class="section">
     <div class="conteneur prose">
       <h1>Politique de confidentialité</h1>
 
-      <h2>Aucun cookie, aucun suivi</h2>
-      <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ou de publicité. C’est pourquoi aucun bandeau de consentement ne s’affiche.</p>
+      <h2>Aucun cookie, aucune publicité</h2>
+      <p>Ce site ne dépose aucun cookie, ne contient aucune publicité et ne comporte pas de formulaire. L’hébergeur conserve temporairement des journaux techniques pour assurer la sécurité du service.</p>
 
-      <h2>Aucune donnée collectée par le site</h2>
-      <p>Le site ne comporte pas de formulaire. Aucune donnée personnelle n’est collectée lors de votre visite, en dehors des journaux techniques conservés temporairement par l’hébergeur pour assurer la sécurité du service.</p>
+      <h2>Une mesure d’audience anonyme</h2>
+      <p>Pour savoir si le site est utile, nous comptons les visites, les pages lues, le site d’où viennent les visiteurs, le type d’appareil et les clics sur les boutons de rendez-vous et de téléphone. Ces chiffres servent uniquement à améliorer ce site. Ils ne sont ni vendus, ni croisés avec d’autres données, ni utilisés pour vous reconnaître.</p>
+      <p>Pour ne pas compter deux fois la même visite, votre adresse IP et le nom de votre navigateur sont transformés en une empreinte illisible. L’adresse IP n’est pas enregistrée dans nos statistiques. L’empreinte et la clé qui a servi à la calculer sont effacées chaque nuit. Seuls des totaux par jour sont conservés, 25 mois au maximum.</p>
+      <p id="mesure-etat" role="status">Vous pouvez refuser cette mesure sur cet appareil. Elle est aussi désactivée si votre navigateur demande à ne pas être suivi.</p>
+      <p><button class="btn btn--contour" id="mesure-choix" type="button">Refuser la mesure d’audience</button></p>
 
       <h2>Prise de rendez-vous</h2>
       <p>
@@ -28,6 +31,32 @@ import { site, nomComplet } from '../config/site';
     </div>
   </section>
 </Base>
+
+<script>
+  const bouton = document.getElementById('mesure-choix')!;
+  const etat = document.getElementById('mesure-etat')!;
+  const afficher = (refus: boolean) => {
+    etat.textContent = refus
+      ? 'C’est noté : vos visites ne sont plus comptées sur cet appareil.'
+      : 'Vous pouvez refuser cette mesure sur cet appareil. Elle est aussi désactivée si votre navigateur demande à ne pas être suivi.';
+    bouton.textContent = refus ? 'Accepter à nouveau la mesure' : 'Refuser la mesure d’audience';
+  };
+  let refus = false;
+  try {
+    refus = localStorage.getItem('mesure') === 'non';
+  } catch {}
+  if (refus) afficher(true);
+  bouton.addEventListener('click', () => {
+    try {
+      if (refus) localStorage.removeItem('mesure');
+      else localStorage.setItem('mesure', 'non');
+      refus = !refus;
+      afficher(refus);
+    } catch {
+      etat.textContent = 'Votre navigateur bloque l’enregistrement de ce choix. Vous pouvez activer son option « Ne pas me suivre ».';
+    }
+  });
+</script>
 
 <style>
   h1 {

@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "visuels": "node scripts/generer-visuels.mjs",
-    "illustrations": "node scripts/generer-illustrations.mjs"
+    "illustrations": "node scripts/generer-illustrations.mjs",
+    "bilan:apercu": "node mesure/noms-des-pages.mjs && node mesure/apercu.ts",
+    "bilan:deployer": "node mesure/noms-des-pages.mjs && npx wrangler deploy --config mesure/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -20,5 +22,9 @@
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "typescript": "^7.1.2"
   }
 }

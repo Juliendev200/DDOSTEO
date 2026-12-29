@@ -1,0 +1,45 @@
+---
+/**
+ * Mesure d'audience maison : pages vues et clics de contact, sans cookie ni donnée personnelle.
+ * Les chiffres partent vers /api/mesure (functions/api/mesure.ts). Inactif en mode démo (voir Base.astro).
+ */
+---
+
+<script>
+  const refuse = () => {
+    try {
+      return localStorage.getItem('mesure') === 'non';
+    } catch {
+      return false;
+    }
+  };
+  const envoyer = (donnees: object) => {
+    if (refuse() || navigator.webdriver) return;
+    navigator.sendBeacon('/api/mesure', JSON.stringify({ p: location.pathname, ...donnees }));
+  };
+
+  const vue = () => {
+    let referent = '';
+    try {
+      referent = document.referrer && new URL(document.referrer).hostname;
+    } catch {}
+    envoyer({ t: 'vue', r: referent, s: new URLSearchParams(location.search).get('utm_source') ?? '' });
+  };
+  // Une page préchargée par le navigateur ne compte que lorsqu'elle est réellement affichée.
+  if ((document as { prerendering?: boolean }).prerendering) document.addEventListener('prerenderingchange', vue, { once: true });
+  else vue();
+
+  const zone = (a: Element) => {
+    if (a.closest('.barre-mobile')) return 'barre-mobile';
+    if (a.closest('.entete')) return 'entete';
+    if (a.closest('.bandeau-rdv')) return 'bas';
+    if (!a.closest('main')) return 'pied';
+    return a.closest('.hero, .tete') ? 'haut' : 'milieu';
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]');
+    if (!a) return;
+    if (a.protocol === 'tel:') envoyer({ t: 'contact', c: 'telephone', z: zone(a) });
+    else if (/(^|\.)doctolib\.fr$/.test(a.hostname)) envoyer({ t: 'contact', c: 'doctolib', z: zone(a) });
+  });
+</script>

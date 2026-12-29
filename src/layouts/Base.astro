@@ -7,6 +7,7 @@ import '../styles/global.css';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import BarreMobile from '../components/BarreMobile.astro';
+import Mesure from '../components/Mesure.astro';
 import { site } from '../config/site';
 import { grapheGlobal, filAriane, urlAbsolue, type Miette } from '../lib/schema';
 
@@ -98,5 +99,6 @@ const graphe = {
     </main>
     <PiedDePage />
     <BarreMobile />
+    {!site.demo && <Mesure />}
   </body>
 </html>

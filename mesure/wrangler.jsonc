@@ -1,0 +1,14 @@
+{
+  // Worker qui envoie le bilan mensuel. La collecte, elle, est déployée avec le site (functions/api/mesure.ts).
+  "name": "bilan-osteopathe",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // Tous les jours à 6 h 17 (heure universelle)
+  "triggers": { "crons": ["17 6 * * *"] },
+  "d1_databases": [
+    // Identifiant donné par « npx wrangler d1 create mesures »
+    { "binding": "MESURES", "database_name": "mesures", "database_id": "A_REMPLACER" }
+  ],
+  "send_email": [{ "name": "EMAIL" }]
+}
