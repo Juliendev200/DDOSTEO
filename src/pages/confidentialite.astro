@@ -27,7 +27,7 @@ import { site, nomComplet } from '../config/site';
       <p>Les informations recueillies lors de votre consultation sont couvertes par le secret professionnel et conservées de manière sécurisée au cabinet.</p>
 
       <h2>Vos droits</h2>
-      <p>Pour toute question sur vos données, contactez {nomComplet} à {site.email} ou par téléphone au {site.telephone.affiche}. Vous pouvez également saisir la CNIL (cnil.fr).</p>
+      <p>Pour toute question sur vos données, contactez {nomComplet} {site.email && `à ${site.email} ou `}par téléphone au {site.telephone.affiche}. Vous pouvez également saisir la CNIL (cnil.fr).</p>
     </div>
   </section>
 </Base>

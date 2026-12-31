@@ -2,16 +2,31 @@
  * TOUTES les informations du cabinet sont ici.
  * Modifier ce fichier met à jour tout le site : pages, pied de page, boutons et données structurées (JSON-LD).
  *
- * ⚠️ Données FICTIVES pour le développement. À remplacer par les vraies informations d'Alexandre.
- * Tant que `demo` vaut `true`, un bandeau « site de démonstration » s'affiche
- * et toutes les pages sont en `noindex` pour que Google n'indexe pas de fausses informations.
+ * Informations relevées sur la page Doctolib d'Alexandre et sur ses deux fiches Google le 31/12/2026.
+ * Ce qui n'est pas encore connu est laissé vide ('') : le site ne l'affiche pas, et
+ * `npm run verifier` en donne la liste. Tant qu'il manque un point obligatoire,
+ * le site refuse de se construire avec `demo: false` (voir scripts/verifier-mise-en-ligne.mjs).
  */
 
 export const site = {
+  /** `true` : bandeau « site en préparation », toutes les pages en `noindex`, aucune mesure d'audience. */
   demo: true,
 
-  /** Adresse du site en production (sans barre finale). Doit être identique à `site` dans astro.config.mjs. */
-  url: 'https://www.alexandre-lefebvre-osteopathe.fr',
+  /**
+   * Points qu'aucun contrôle automatique ne peut vérifier.
+   * Passer à `true` uniquement quand Alexandre a confirmé.
+   */
+  valide: {
+    /** Alexandre a relu tous les textes (pages, motifs, articles, parcours). */
+    textesRelus: false,
+    /** Horaires des deux cabinets : Doctolib affiche Antony ET Vert-le-Petit ouverts le lundi et le mardi. */
+    horairesConfirmes: false,
+    /** Adresse d'Antony : « Avenue de la Providence » sur Doctolib, « Rue de la Providence » sur Google. */
+    adresseAntonyConfirmee: false,
+  },
+
+  /** Adresse du site en production (sans barre finale), reprise par astro.config.mjs. */
+  url: 'https://www.alexandrelefebvre-osteopathe.fr',
   /** Nom du site affiché par Google au-dessus des résultats (données WebSite). */
   nomSite: 'Alexandre Lefebvre – Ostéopathe',
 
@@ -19,31 +34,37 @@ export const site = {
     prenom: 'Alexandre',
     nom: 'Lefebvre',
     titre: 'Ostéopathe D.O.',
-    // À COMPLÉTER avec les vraies informations
-    ecole: 'établissement de formation agréé (à compléter)',
-    anneeDiplome: '2015',
-    numeroRpps: 'à compléter',
+    ecole: 'Ostéobio',
+    anneeDiplome: '2022',
+    numeroRpps: '10010373107',
     formations: [
-      'Ostéopathie périnatale et pédiatrique',
-      'Prise en charge du sportif',
-      'Ostéopathie et personnes âgées',
+      'Prise en charge ostéopathique des enfants de 2 à 7 ans (Ostéobio, 2025)',
+      'Améliorer les systèmes circulatoires, lymphatiques et sanguins, par la thérapie manuelle (Ostéobio, 2025)',
     ],
+    langues: ['français', 'anglais', 'espagnol'],
   },
 
+  /** Mentions légales. */
+  legal: {
+    siret: '917 570 988 00019',
+    /** Nom, adresse et site du médiateur de la consommation choisi par Alexandre. */
+    mediateur: '',
+    hebergeur: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, téléphone : +1 650 319 8930',
+  },
+
+  /** Cabinet PRINCIPAL : le seul cité dans les titres, les pages motifs et les données structurées communes. */
   cabinet: {
-    nom: 'Cabinet d’ostéopathie Alexandre Lefebvre',
-    rue: '12 rue des Lavandières',
+    /** Même nom que sur la fiche Google : Google compare les deux. */
+    nom: 'Alexandre Lefebvre - Ostéopathe',
+    rue: '9 Rue du Haut des Vignes',
     codePostal: '91710',
     ville: 'Vert-le-Petit',
     departement: 'Essonne',
     departementNumero: '91',
     region: 'Île-de-France',
-    geo: { lat: 48.5512, lng: 2.3662 },
-    acces: [
-      'Cabinet de plain-pied, accessible aux personnes à mobilité réduite',
-      'Stationnement gratuit devant le cabinet',
-      'Salle d’attente avec espace pour poussette',
-    ],
+    geo: { lat: 48.5539757, lng: 2.3632519 },
+    acces: ['Cabinet au rez-de-chaussée'],
+    visitesDomicile: true,
   },
 
   /** Communes voisines citées sur la page « Zone d'intervention » et dans les données structurées. */
@@ -58,52 +79,89 @@ export const site = {
     'Mennecy',
   ],
 
-  telephone: { affiche: '06 39 98 42 17', international: '+33639984217' },
-  email: 'contact@exemple.fr',
+  telephone: { affiche: '06 46 89 10 22', international: '+33646891022' },
+  /** Adresse e-mail affichée sur le site (obligatoire dans les mentions légales). */
+  email: '',
 
   rendezVous: {
     service: 'Doctolib',
-    url: 'https://www.doctolib.fr/osteopathe/vert-le-petit/alexandre-lefebvre',
+    url: 'https://www.doctolib.fr/osteopathe/paris/alexandre-lefebvre-paris?pid=practice-351693',
   },
 
   google: {
-    // Fiche Google Business Profile et lien direct « Laisser un avis » (remplacer PLACE_ID)
-    fiche: 'https://www.google.com/maps/search/?api=1&query=Alexandre+Lefebvre+Ost%C3%A9opathe+Vert-le-Petit',
-    laisserAvis: 'https://search.google.com/local/writereview?placeid=PLACE_ID_A_REMPLACER',
+    placeId: 'ChIJd_T6ByLd5UcRhKeVh9tVQjM',
+    fiche: 'https://www.google.com/maps?cid=3693609045758158724',
+    laisserAvis: 'https://search.google.com/local/writereview?placeid=ChIJd_T6ByLd5UcRhKeVh9tVQjM',
   },
 
-  tarifs: [
-    { prestation: 'Consultation adulte', prix: 60 },
-    { prestation: 'Consultation enfant et nourrisson', prix: 55 },
-    { prestation: 'Femme enceinte', prix: 60 },
-  ],
-  duree: '45 min à 1 h',
-  paiement: ['Carte bancaire', 'Espèces', 'Chèque'],
+  tarifs: [{ prestation: 'Consultation', prix: 60 }],
+  /** Durée d'une séance, par exemple '45 minutes' (absente de Doctolib). */
+  duree: '',
+  paiement: ['Chèque', 'Espèces'],
+  carteBancaire: false,
 
   horaires: [
-    { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], libelle: 'Du lundi au vendredi', ouverture: '08:30', fermeture: '19:30' },
-    { jours: ['Saturday'], libelle: 'Samedi', ouverture: '09:00', fermeture: '13:00' },
+    { jours: ['Monday'], libelle: 'Lundi', ouverture: '10:00', fermeture: '20:00' },
+    { jours: ['Tuesday'], libelle: 'Mardi', ouverture: '09:00', fermeture: '20:00' },
   ],
+  /** Résumé des jours, utilisé dans les phrases : « je vous reçois le lundi et le mardi ». */
+  joursTexte: 'le lundi et le mardi',
+
+  /**
+   * Cabinet SECONDAIRE : une seule page (/cabinet-antony/), liée depuis « Infos pratiques » et le pied de page.
+   * Ne pas créer d'autres pages « Antony » : Vert-le-Petit doit rester l'adresse principale aux yeux de Google.
+   */
+  antony: {
+    chemin: '/cabinet-antony/',
+    nom: 'Lefebvre Alexandre - Ostéopathe D.O Antony',
+    rue: '28 Avenue de la Providence',
+    codePostal: '92160',
+    ville: 'Antony',
+    departement: 'Hauts-de-Seine',
+    departementNumero: '92',
+    region: 'Île-de-France',
+    geo: { lat: 48.7566211, lng: 2.3029801 },
+    acces: ['Cabinet au rez-de-chaussée', 'Parking gratuit'],
+    prix: 70,
+    rendezVous: 'https://www.doctolib.fr/osteopathe/paris/alexandre-lefebvre-paris',
+    google: {
+      placeId: 'ChIJcUPHA1G8mYYRrYsn4PatH-8',
+      fiche: 'https://www.google.com/maps?cid=17230681975177055149',
+      laisserAvis: 'https://search.google.com/local/writereview?placeid=ChIJcUPHA1G8mYYRrYsn4PatH-8',
+    },
+    horaires: [
+      { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], libelle: 'Du lundi au vendredi', ouverture: '09:00', fermeture: '20:00' },
+      { jours: ['Saturday'], libelle: 'Samedi', ouverture: '09:00', fermeture: '12:45' },
+    ],
+  },
 } as const;
 
 export const nomComplet = `${site.praticien.prenom} ${site.praticien.nom}`;
 export const adresseLigne = `${site.cabinet.rue}, ${site.cabinet.codePostal} ${site.cabinet.ville}`;
-export const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${nomComplet} ostéopathe, ${adresseLigne}`)}`;
+/** Itinéraire Google Maps vers la fiche exacte du cabinet. */
+export const itineraireVers = (c: { nom: string; rue: string; codePostal: string; ville: string }, placeId: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${c.nom}, ${c.rue}, ${c.codePostal} ${c.ville}`)}&destination_place_id=${placeId}`;
+export const itineraire = itineraireVers(site.cabinet, site.google.placeId);
 export const telHref = `tel:${site.telephone.international}`;
 /** « 08:30 » → « 8 h 30 », « 13:00 » → « 13 h » */
 export function heureFr(h: string) {
   const [hh, mm] = h.split(':');
   return `${Number(hh)} h${mm === '00' ? '' : ` ${mm}`}`;
 }
+/** « Paiement par chèque ou espèces. La carte bancaire n’est pas acceptée. » */
+export const paiementTexte = `Paiement par ${site.paiement.join(' ou ').toLowerCase()}.${site.carteBancaire ? '' : ' La carte bancaire n’est pas acceptée.'}`;
 export const prixMin = Math.min(...site.tarifs.map((t) => t.prix));
 export const prixMax = Math.max(...site.tarifs.map((t) => t.prix));
 
 /** Lien de prise de rendez-vous avec paramètres UTM pour savoir quel bouton a été cliqué. */
-export function lienRdv(emplacement: string) {
-  const u = new URL(site.rendezVous.url);
+export function lienRdv(emplacement: string, page: string = site.rendezVous.url) {
+  const u = new URL(page);
   u.searchParams.set('utm_source', 'site');
   u.searchParams.set('utm_medium', 'bouton');
   u.searchParams.set('utm_campaign', 'rendez-vous');
   u.searchParams.set('utm_content', emplacement);
   return u.href;
 }
+
+/** Sur la page d'Antony, les boutons communs (en-tête, barre mobile) ouvrent l'agenda d'Antony. */
+export const agendaPour = (chemin: string) => (chemin.startsWith(site.antony.chemin) ? site.antony.rendezVous : site.rendezVous.url);

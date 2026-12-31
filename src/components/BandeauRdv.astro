@@ -6,11 +6,14 @@ interface Props {
   titre?: string;
   texte?: string;
   emplacement: string;
+  /** Page Doctolib à ouvrir (par défaut : cabinet principal). */
+  agenda?: string;
 }
 const {
   titre = 'Prendre rendez-vous au cabinet',
-  texte = `Réservez en ligne sur ${site.rendezVous.service} ou appelez directement. Consultations du lundi au samedi, sans ordonnance.`,
+  texte = `Réservez en ligne sur ${site.rendezVous.service} ou appelez directement. Consultations à ${site.cabinet.ville} ${site.joursTexte}, sans ordonnance.`,
   emplacement,
+  agenda = site.rendezVous.url,
 } = Astro.props;
 ---
 
@@ -21,7 +24,7 @@ const {
       <p>{texte}</p>
     </div>
     <div class="actions">
-      <a class="btn btn--clair" href={lienRdv(emplacement)} rel="noopener" target="_blank"><Icone nom="calendrier" />Réserver sur {site.rendezVous.service}</a>
+      <a class="btn btn--clair" href={lienRdv(emplacement, agenda)} rel="noopener" target="_blank"><Icone nom="calendrier" />Réserver sur {site.rendezVous.service}</a>
       <a class="btn btn--contour-clair" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
     </div>
   </div>

@@ -1,0 +1,143 @@
+---
+/**
+ * Unique page du cabinet secondaire. Elle s'adresse aux personnes qui cherchent Alexandre à Antony,
+ * et c'est le lien à mettre sur la fiche Google d'Antony. Ne pas la décliner par motif.
+ */
+import Base from '../layouts/Base.astro';
+import Ariane from '../components/Ariane.astro';
+import Icone from '../components/Icone.astro';
+import ListeMotifs from '../components/ListeMotifs.astro';
+import BandeauRdv from '../components/BandeauRdv.astro';
+import { site, nomComplet, telHref, lienRdv, heureFr, itineraireVers, paiementTexte } from '../config/site';
+import { noteGoogleAntony } from '../data/avis';
+import { prixFr, dateFr } from '../lib/outils';
+import { cabinetAntony, urlAbsolue, ids } from '../lib/schema';
+
+const a = site.antony;
+const ariane = [
+  { nom: 'Infos pratiques', chemin: '/infos-pratiques/' },
+  { nom: `Cabinet d’${a.ville}`, chemin: a.chemin },
+];
+const page = { '@type': 'WebPage', '@id': `${urlAbsolue(a.chemin)}#page`, url: urlAbsolue(a.chemin), mainEntity: { '@id': ids.antony } };
+---
+
+<Base
+  title={`Ostéopathe à ${a.ville} (${a.departementNumero}) | ${nomComplet}`}
+  description={`Second cabinet de ${nomComplet}, ostéopathe D.O. : ${a.rue}, ${a.codePostal} ${a.ville}. Horaires, tarif, accès, parking et rendez-vous en ligne.`}
+  ariane={ariane}
+  schema={[page, cabinetAntony()]}
+>
+  <section class="section">
+    <div class="conteneur">
+      <Ariane miettes={ariane} />
+      <div class="intro-section">
+        <h1>Ostéopathe à {a.ville} : le second cabinet d’{nomComplet}</h1>
+        <p>
+          Mon cabinet principal est <a href="/">à {site.cabinet.ville}, dans l’{site.cabinet.departement}</a>. Je reçois aussi à {a.ville}, dans les {a.departement}, pour les patients qui habitent ou travaillent au sud de Paris.
+        </p>
+        <div class="actions">
+          <a class="btn" href={lienRdv('antony-haut', a.rendezVous)} rel="noopener" target="_blank"><Icone nom="calendrier" />Prendre rendez-vous à {a.ville}</a>
+          <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />{site.telephone.affiche}</a>
+        </div>
+      </div>
+
+      <div class="grille">
+        <section aria-labelledby="t-acces">
+          <h2 id="t-acces">Adresse et accès</h2>
+          <p class="adresse">{a.rue}<br />{a.codePostal} {a.ville}</p>
+          <ul>{a.acces.map((x) => <li>{x}</li>)}</ul>
+          <p><a href={itineraireVers(a, a.google.placeId)} rel="noopener" target="_blank">Calculer mon itinéraire</a></p>
+        </section>
+
+        <section aria-labelledby="t-horaires">
+          <h2 id="t-horaires">Horaires</h2>
+          <dl class="horaires">
+            {
+              a.horaires.map((h) => (
+                <div>
+                  <dt>{h.libelle}</dt>
+                  <dd>
+                    {heureFr(h.ouverture)} – {heureFr(h.fermeture)}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>Je partage mon temps entre les deux cabinets : les créneaux réellement libres sont ceux affichés sur {site.rendezVous.service}.</p>
+        </section>
+
+        <section aria-labelledby="t-tarif">
+          <h2 id="t-tarif">Tarif</h2>
+          <dl class="horaires">
+            <div>
+              <dt>Consultation à {a.ville}</dt>
+              <dd>{prixFr(a.prix)}</dd>
+            </div>
+          </dl>
+          <p>{paiementTexte} Une facture vous est remise pour votre mutuelle.</p>
+          <p><a href="/infos-pratiques/">Remboursement et préparation de la séance</a></p>
+        </section>
+
+        <section aria-labelledby="t-choisir">
+          <h2 id="t-choisir">{a.ville} ou {site.cabinet.ville} ?</h2>
+          <p>Le déroulement de la séance est le même dans les deux cabinets : choisissez le plus proche de chez vous. À {site.cabinet.ville}, je consulte {site.joursTexte}, et la consultation est à {prixFr(site.tarifs[0].prix)}.</p>
+          <p>
+            Le cabinet d’{a.ville} est noté {noteGoogleAntony.note.toLocaleString('fr-FR')} sur 5 sur Google ({noteGoogleAntony.nombre} avis au {dateFr(new Date(noteGoogleAntony.releve))}).{' '}
+            <a href={a.google.fiche} rel="noopener" target="_blank">Lire les avis</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sable" aria-labelledby="titre-motifs">
+    <div class="conteneur">
+      <h2 id="titre-motifs">Pour quoi consulter ?</h2>
+      <ListeMotifs />
+    </div>
+  </section>
+
+  <BandeauRdv
+    emplacement="antony-bas"
+    titre={`Prendre rendez-vous à ${a.ville}`}
+    texte={`Réservez en ligne sur ${site.rendezVous.service} ou appelez directement. Sans ordonnance.`}
+    agenda={a.rendezVous}
+  />
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--t-3xl);
+    line-height: 1.08;
+  }
+  .actions {
+    margin-top: 1.5rem;
+  }
+  .grille {
+    display: grid;
+    gap: 3rem 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+  .grille section {
+    padding-top: 1.2rem;
+    border-top: 2px solid var(--mousse);
+    max-width: var(--mesure);
+  }
+  .grille h2 {
+    font-size: var(--t-xl);
+  }
+  .adresse {
+    font-weight: 700;
+  }
+  .horaires div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--gres);
+  }
+  .horaires dd {
+    margin: 0;
+    font-weight: 700;
+  }
+</style>

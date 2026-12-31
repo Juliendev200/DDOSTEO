@@ -7,7 +7,7 @@ resume: "Raideurs, arthrose, épaules qui coincent : des soins doux pour rester 
 ordre: 7
 maj: 2026-12-28
 photo: "facade"
-photoAlt: "Entrée de plain-pied du cabinet d’ostéopathie de Vert-le-Petit"
+photoAlt: "Entrée du cabinet d’ostéopathie de Vert-le-Petit"
 alertes:
   - "vous avez chuté et vous avez mal à la hanche ou ne pouvez plus vous appuyer sur une jambe ;"
   - "une faiblesse soudaine d’un bras ou d’une jambe, une bouche qui dévie ou des troubles de la parole apparaissent : appelez immédiatement le 15 ;"
@@ -19,7 +19,7 @@ faq:
   - q: "L’ostéopathie peut-elle guérir l’arthrose ?"
     a: "Non. L’arthrose est une usure du cartilage que l’ostéopathie ne fait pas disparaître. Les séances visent à améliorer le confort et la mobilité, en complément du suivi médical et d’une activité physique régulière."
   - q: "Le cabinet est-il accessible ?"
-    a: "Oui, le cabinet est de plain-pied, accessible aux personnes à mobilité réduite, avec un stationnement gratuit devant l’entrée."
+    a: "Le cabinet de Vert-le-Petit est au rez-de-chaussée. Si vous venez en fauteuil roulant ou avec un déambulateur, appelez avant votre visite pour préparer votre arrivée. Si vous ne pouvez pas vous déplacer, des visites à domicile sont possibles."
 ---
 
 Avec les années, les articulations deviennent plus raides, surtout le matin, et certains gestes demandent plus d’efforts : se retourner en voiture, lever le bras pour attraper un objet, se baisser pour jardiner, jouer par terre avec ses petits-enfants. Garder de la mobilité, c’est aussi garder son autonomie et le plaisir de faire.

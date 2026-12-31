@@ -1,5 +1,5 @@
 ---
-import { site, itineraire, telHref, heureFr } from '../config/site';
+import { site, itineraire, telHref, heureFr, paiementTexte } from '../config/site';
 import { prixFr } from '../lib/outils';
 import Icone from './Icone.astro';
 
@@ -12,7 +12,7 @@ const { lienDetail = true } = Astro.props;
 
 <div class="infos">
   <div class="infos__bloc">
-    <h3>Tarifs et durée</h3>
+    <h3>{site.duree ? 'Tarifs et durée' : 'Tarif'}</h3>
     <dl class="infos__tarifs">
       {
         site.tarifs.map((t) => (
@@ -23,7 +23,7 @@ const { lienDetail = true } = Astro.props;
         ))
       }
     </dl>
-    <p>Séance de {site.duree}. Paiement par {site.paiement.join(', ').toLowerCase()}.</p>
+    <p>{site.duree && `Séance de ${site.duree}. `}{paiementTexte}</p>
   </div>
 
   <div class="infos__bloc">

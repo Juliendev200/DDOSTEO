@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "verifier": "node scripts/verifier-mise-en-ligne.mjs",
     "visuels": "node scripts/generer-visuels.mjs",
     "illustrations": "node scripts/generer-illustrations.mjs",
     "bilan:apercu": "node mesure/noms-des-pages.mjs && node mesure/apercu.ts",

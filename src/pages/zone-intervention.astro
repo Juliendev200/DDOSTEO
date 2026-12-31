@@ -24,10 +24,10 @@ const communes = site.communes;
           Le cabinet de {nomComplet} se trouve au {site.cabinet.rue}, à {ville} ({site.cabinet.codePostal}). Il accueille les patients de la commune, mais aussi de tout le secteur du Val d’Essonne.
         </p>
 
-        <h2>Les communes d’où viennent nos patients</h2>
+        <h2>Les communes voisines</h2>
         <ul class="communes">{communes.map((c) => <li>{c}</li>)}</ul>
         <p>
-          Vous habitez ailleurs dans l’{site.cabinet.departement} ? Le cabinet est ouvert à tous, sur rendez-vous. Le stationnement est gratuit devant l’entrée, et le cabinet est de plain-pied.
+          Vous habitez ailleurs dans l’{site.cabinet.departement} ? Le cabinet est ouvert à tous, sur rendez-vous. Il se trouve au rez-de-chaussée.
         </p>
         <p><a href={itineraire} rel="noopener" target="_blank">Calculer l’itinéraire depuis chez vous</a></p>
 
@@ -36,7 +36,7 @@ const communes = site.communes;
           Quand le dos est bloqué ou que la nuque ne tourne plus, chaque kilomètre en voiture compte. Un cabinet proche permet aussi de caler plus facilement un rendez-vous entre le travail, l’école et les activités, et de revenir si besoin sans y passer la
           demi-journée.
         </p>
-        <p>Les consultations ont lieu uniquement au cabinet : l’équipement et l’installation y sont adaptés à chaque patient, du nourrisson à la personne âgée.</p>
+        <p>Les consultations ont lieu au cabinet {site.joursTexte}. {site.cabinet.visitesDomicile && 'Si vous ne pouvez pas vous déplacer, des visites à domicile sont possibles : appelez pour en parler.'}</p>
       </div>
     </div>
   </section>

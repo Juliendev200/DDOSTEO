@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 import { site } from './src/config/site.ts';
+import * as donneesAvis from './src/data/avis.ts';
+import { verrouMiseEnLigne } from './scripts/verifier-mise-en-ligne.mjs';
 
 const pagesHorsSitemap = ['/mentions-legales/', '/confidentialite/'];
 
@@ -27,6 +29,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
+    verrouMiseEnLigne(site, donneesAvis),
     sitemap({
       filter: (page) => !pagesHorsSitemap.some((p) => page.endsWith(p)),
       serialize(item) {

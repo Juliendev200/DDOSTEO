@@ -57,7 +57,7 @@ const faq = [
         <h1>{nomComplet}, ostéopathe à {ville}</h1>
         <p class="hero__accroche">Des soins manuels doux pour retrouver un corps qui bouge librement.</p>
         <p class="hero__chapo">
-          Mal de dos, nuque bloquée, tensions liées au stress, suivi de grossesse ou de bébé : je vous reçois au cabinet de {ville}, du lundi au samedi, pour une prise en charge adaptée à votre âge et à votre rythme.
+          Mal de dos, nuque bloquée, tensions liées au stress, suivi de grossesse ou de bébé : je vous reçois au cabinet de {ville}, {site.joursTexte}, pour une prise en charge adaptée à votre âge et à votre rythme.
         </p>
         <div class="actions">
           <a class="btn" href={lienRdv('accueil-hero')} rel="noopener" target="_blank"><Icone nom="calendrier" />Prendre rendez-vous sur {site.rendezVous.service}</a>
@@ -68,7 +68,7 @@ const faq = [
             <a href="#avis"><span class="etoile"><Icone nom="etoile" /></span>{noteGoogle.note.toLocaleString('fr-FR')}/5 sur Google ({noteGoogle.nombre} avis)</a>
           </li>
           <li>Sans ordonnance</li>
-          <li>Séance de {site.duree}</li>
+          {site.duree && <li>Séance de {site.duree}</li>}
           <li>Pris en charge par de nombreuses mutuelles</li>
         </ul>
       </div>

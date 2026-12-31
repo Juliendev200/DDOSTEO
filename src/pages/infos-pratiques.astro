@@ -5,7 +5,7 @@ import Ariane from '../components/Ariane.astro';
 import Faq from '../components/Faq.astro';
 import Icone from '../components/Icone.astro';
 import BandeauRdv from '../components/BandeauRdv.astro';
-import { site, nomComplet, itineraire, telHref, lienRdv, heureFr } from '../config/site';
+import { site, nomComplet, itineraire, telHref, lienRdv, heureFr, paiementTexte } from '../config/site';
 import { photos, prixFr } from '../lib/outils';
 import { pageFaq } from '../lib/schema';
 
@@ -30,7 +30,7 @@ const faq = [
 
 <Base
   title={`Tarifs, remboursement et accès | Ostéopathe ${ville}`}
-  description={`Tarif d’une séance d’ostéopathie à ${ville}, remboursement par les mutuelles, horaires, accès et stationnement. Toutes les infos avant votre rendez-vous.`}
+  description={`Tarif d’une séance d’ostéopathie à ${ville}, remboursement par les mutuelles, horaires et accès. Toutes les infos avant votre rendez-vous.`}
   ariane={ariane}
   schema={[pageFaq(faq, '/infos-pratiques/')]}
 >
@@ -58,7 +58,7 @@ const faq = [
               }
             </tbody>
           </table>
-          <p>Une séance dure {site.duree}. Paiement par {site.paiement.join(', ').toLowerCase()}. Une facture vous est remise à chaque séance.</p>
+          <p>{site.duree && `Une séance dure ${site.duree}. `}{paiementTexte} Une facture vous est remise à chaque séance.</p>
         </section>
 
         <section aria-labelledby="t-remboursement">
@@ -99,6 +99,8 @@ const faq = [
           </p>
           <ul>{site.cabinet.acces.map((a) => <li>{a}</li>)}</ul>
           <p><a href={itineraire} rel="noopener" target="_blank">Calculer mon itinéraire</a></p>
+          {site.cabinet.visitesDomicile && <p>Vous ne pouvez pas vous déplacer ? Des visites à domicile sont possibles : appelez pour en parler.</p>}
+          <p>{nomComplet} consulte aussi <a href={site.antony.chemin}>à {site.antony.ville} ({site.antony.departementNumero})</a>, avec un tarif et des horaires différents.</p>
           <Image src={photos.facade} alt={`Façade et entrée du cabinet d’ostéopathie, ${site.cabinet.rue} à ${ville}`} widths={[480, 720]} sizes="(min-width: 48rem) 480px, 100vw" />
         </section>
 

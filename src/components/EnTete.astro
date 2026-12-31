@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { site, nomComplet, lienRdv } from '../config/site';
+import { site, nomComplet, lienRdv, agendaPour } from '../config/site';
 import Icone from './Icone.astro';
 
 const motifs = (await getCollection('motifs')).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -50,7 +50,7 @@ const actif = (prefixe: string) => (chemin.startsWith(prefixe) ? 'page' : undefi
         <li><a href="/infos-pratiques/" aria-current={actif('/infos-pratiques/')}>Infos pratiques</a></li>
         <li><a href="/blog/" aria-current={actif('/blog/')}>Conseils</a></li>
       </ul>
-      <a class="btn entete__rdv" href={lienRdv('entete')} rel="noopener" target="_blank">
+      <a class="btn entete__rdv" href={lienRdv('entete', agendaPour(chemin))} rel="noopener" target="_blank">
         <Icone nom="calendrier" />Prendre rendez-vous
       </a>
     </nav>

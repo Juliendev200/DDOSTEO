@@ -1,10 +1,10 @@
 ---
-import { lienRdv, telHref } from '../config/site';
+import { lienRdv, telHref, agendaPour } from '../config/site';
 import Icone from './Icone.astro';
 ---
 
 <div class="barre-mobile">
-  <a class="btn" href={lienRdv('barre-mobile')} rel="noopener" target="_blank"><Icone nom="calendrier" />Rendez-vous</a>
+  <a class="btn" href={lienRdv('barre-mobile', agendaPour(Astro.url.pathname))} rel="noopener" target="_blank"><Icone nom="calendrier" />Rendez-vous</a>
   <a class="btn btn--contour" href={telHref}><Icone nom="telephone" />Appeler</a>
 </div>
 

@@ -1,4 +1,6 @@
 ---
+import { site } from '../config/site';
+
 interface Props {
   titre?: string;
 }
@@ -27,7 +29,7 @@ const etapes = [
   <div class="conteneur">
     <div class="intro-section">
       <h2 id="titre-etapes">{titre}</h2>
-      <p>Comptez entre 45 minutes et une heure. Prévoyez une tenue souple : une partie de la séance peut se faire en sous-vêtements, toujours avec votre accord.</p>
+      <p>{site.duree && `Comptez ${site.duree}. `}Prévoyez une tenue souple : une partie de la séance peut se faire en sous-vêtements, toujours avec votre accord.</p>
     </div>
     <ol class="etapes__liste">
       {

@@ -38,9 +38,10 @@ const profil = {
 
           <h2>Mon parcours</h2>
           <p>
-            Diplômé en {p.anneeDiplome} après cinq années de formation dans un {p.ecole}, j’ai complété ma formation initiale par plusieurs formations continues, pour adapter ma pratique à chaque âge et à chaque situation :
+            J’ai obtenu mon diplôme d’ostéopathe (D.O.) en {p.anneeDiplome} à {p.ecole}. Je continue à me former, avec dernièrement :
           </p>
           <ul>{p.formations.map((f) => <li>{f}</li>)}</ul>
+          <p>Je consulte en {p.langues.slice(0, -1).join(', ')} et {p.langues.at(-1)}.</p>
           <p>Numéro d’enregistrement professionnel (RPPS) : {p.numeroRpps}.</p>
 
           <h2>Ma façon de travailler</h2>

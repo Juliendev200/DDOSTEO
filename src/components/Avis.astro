@@ -15,18 +15,19 @@ const { nombre = 6, motif, titre = 'L’avis des patients' } = Astro.props;
 const tries = motif ? [...tousLesAvis].sort((a, b) => Number(b.motif === motif) - Number(a.motif === motif)) : tousLesAvis;
 const selection = tries.slice(0, nombre);
 const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
+// Sans avis recopié, l'accueil affiche la note Google seule et les pages motifs n'affichent rien.
+const visible = selection.length > 0 || !motif;
 ---
 
-<section class="section avis" aria-labelledby="titre-avis" id="avis">
+{visible && <section class="section avis" aria-labelledby="titre-avis" id="avis">
   <div class="conteneur">
     <div class="avis__tete">
       <div>
         <h2 id="titre-avis">{titre}</h2>
         <p class="avis__note">
           <span class="etoiles" aria-hidden="true">{Array.from({ length: 5 }, () => <Icone nom="etoile" />)}</span>
-          <span><strong>{noteTexte} sur 5</strong> sur Google, {noteGoogle.nombre} avis</span>
+          <span><strong>{noteTexte} sur 5</strong> sur Google, {noteGoogle.nombre} avis au {dateFr(new Date(noteGoogle.releve))}</span>
         </p>
-        {site.demo && <p class="avis__demo">Avis fictifs pour la démonstration, à remplacer par de vrais avis.</p>}
       </div>
       <div class="actions">
         <a class="btn btn--contour" href={site.google.fiche} rel="noopener" target="_blank">Lire tous les avis</a>
@@ -34,7 +35,7 @@ const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
       </div>
     </div>
 
-    <ul class="avis__liste">
+    {selection.length > 0 && <ul class="avis__liste">
       {
         selection.map((a) => (
           <li>
@@ -56,9 +57,9 @@ const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
           </li>
         ))
       }
-    </ul>
+    </ul>}
   </div>
-</section>
+</section>}
 
 <style>
   .avis__tete {
@@ -86,11 +87,6 @@ const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
   .etoiles :global(svg) {
     width: 1.25rem;
     height: 1.25rem;
-  }
-  .avis__demo {
-    margin: 0.5rem 0 0;
-    font-size: var(--t-xs);
-    color: #8a3b2b;
   }
   .avis__liste {
     list-style: none;

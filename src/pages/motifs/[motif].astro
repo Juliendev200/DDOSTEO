@@ -9,7 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Avis from '../../components/Avis.astro';
 import ListeMotifs from '../../components/ListeMotifs.astro';
 import BandeauRdv from '../../components/BandeauRdv.astro';
-import { site, lienRdv, telHref, prixMin } from '../../config/site';
+import { site, lienRdv, telHref, prixMin, prixMax } from '../../config/site';
 import { photos, dateFr } from '../../lib/outils';
 import { pageFaq, service } from '../../lib/schema';
 
@@ -57,8 +57,8 @@ const schema = [service({ nom: d.nom, description: d.description, chemin }), ...
       <div class="encart__texte">
         <p class="encart__titre">En pratique</p>
         <ul>
-          <li>Séance de {site.duree}</li>
-          <li>À partir de {prixMin} €</li>
+          {site.duree && <li>Séance de {site.duree}</li>}
+          <li>{prixMin === prixMax ? `Consultation : ${prixMin} €` : `À partir de ${prixMin} €`}</li>
           <li>Sans ordonnance</li>
           <li>{site.cabinet.ville} ({site.cabinet.codePostal})</li>
         </ul>
