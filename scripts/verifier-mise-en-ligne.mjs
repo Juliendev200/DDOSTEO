@@ -28,7 +28,6 @@ export function controler(site, donneesAvis, maintenant = new Date()) {
   if (!site.valide.horairesConfirmes) bloquants.push('Horaires des deux cabinets : à confirmer, ils se chevauchent le lundi et le mardi (valide.horairesConfirmes).');
   if (!site.valide.adresseAntonyConfirmee) bloquants.push('Adresse d’Antony : « Avenue » ou « Rue » de la Providence (valide.adresseAntonyConfirmee).');
   if (!/^\S+@\S+\.\S+$/.test(site.email)) bloquants.push('Adresse e-mail du cabinet manquante (email).');
-  if (!site.legal.mediateur) bloquants.push('Médiateur de la consommation manquant (legal.mediateur).');
   if (!/^\d{3} \d{3} \d{3} \d{5}$/.test(site.legal.siret)) bloquants.push('SIRET manquant ou mal écrit (legal.siret).');
   if (!/^\d{11}$/.test(site.praticien.numeroRpps)) bloquants.push('Numéro RPPS manquant ou mal écrit (praticien.numeroRpps).');
   for (const [nom, empreinte] of Object.entries(provisoires)) {
@@ -42,6 +41,7 @@ export function controler(site, donneesAvis, maintenant = new Date()) {
   }
 
   if (!donneesAvis.avis.length) conseils.push('Aucun avis recopié : seule la note Google s’affiche (src/data/avis.ts).');
+  if (!site.legal.mediateur) conseils.push('Pas de médiateur de la consommation : rubrique absente des mentions légales (legal.mediateur).');
   if (!site.duree) conseils.push('Durée de séance inconnue : elle n’est pas affichée (duree).');
   const age = (maintenant - new Date(donneesAvis.noteGoogle.releve)) / 86_400_000;
   if (age > 60) conseils.push(`Note Google relevée il y a ${Math.round(age)} jours : à actualiser (src/data/avis.ts).`);

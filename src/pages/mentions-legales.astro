@@ -26,8 +26,14 @@ import { site, nomComplet, adresseLigne } from '../config/site';
         L’usage professionnel du titre d’ostéopathe est encadré par la loi n° 2002-303 du 4 mars 2002 (article 75) et le décret n° 2007-435 du 25 mars 2007 relatif aux actes et aux conditions d’exercice de l’ostéopathie. Numéro d’enregistrement (RPPS) : {site.praticien.numeroRpps}.
       </p>
 
-      <h2>Médiation de la consommation</h2>
-      <p>En cas de litige qui n’a pas pu être réglé directement avec le cabinet, vous pouvez saisir gratuitement le médiateur de la consommation : {site.legal.mediateur || 'à compléter'}.</p>
+      {
+        site.legal.mediateur && (
+          <>
+            <h2>Médiation de la consommation</h2>
+            <p>En cas de litige qui n’a pas pu être réglé directement avec le cabinet, vous pouvez saisir gratuitement le médiateur de la consommation : {site.legal.mediateur}.</p>
+          </>
+        )
+      }
 
       <h2>Propriété intellectuelle</h2>
       <p>L’ensemble des textes, photographies et éléments graphiques de ce site est protégé. Toute reproduction sans autorisation est interdite.</p>

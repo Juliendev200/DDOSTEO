@@ -47,7 +47,7 @@ export const site = {
   /** Mentions légales. */
   legal: {
     siret: '917 570 988 00019',
-    /** Nom, adresse et site du médiateur de la consommation choisi par Alexandre. */
+    /** Médiateur de la consommation (nom, adresse, site). Vide : la rubrique n'est pas affichée. Alexandre n'en a pas (31/12/2026). */
     mediateur: '',
     hebergeur: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, téléphone : +1 650 319 8930',
   },
