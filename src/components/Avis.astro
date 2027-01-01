@@ -53,7 +53,7 @@ const visible = selection.length > 0 || !motif;
                 <p>{a.texte}</p>
               </blockquote>
               <figcaption>
-                {a.auteur}, visite en <time datetime={a.date.slice(0, 7)}>{moisFr(a.date)}</time>
+                {a.auteur}{a.date && <>, visite en <time datetime={a.date.slice(0, 7)}>{moisFr(a.date)}</time></>}{!a.date && a.periode && `, avis du ${a.periode}`}
               </figcaption>
             </figure>
           </li>
