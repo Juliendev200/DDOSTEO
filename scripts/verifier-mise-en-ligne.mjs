@@ -25,8 +25,8 @@ export function controler(site, donneesAvis, maintenant = new Date()) {
   const bloquants = [];
   const conseils = [];
   if (!site.valide.textesRelus) bloquants.push('Textes : Alexandre doit les relire (valide.textesRelus).');
-  if (!site.valide.horairesConfirmes) bloquants.push('Horaires des deux cabinets : à confirmer, ils se chevauchent le lundi et le mardi (valide.horairesConfirmes).');
-  if (!site.valide.adresseAntonyConfirmee) bloquants.push('Adresse d’Antony : « Avenue » ou « Rue » de la Providence (valide.adresseAntonyConfirmee).');
+  if (!site.valide.horairesConfirmes) bloquants.push('Horaires des deux cabinets : à confirmer (valide.horairesConfirmes).');
+  if (!site.valide.adresseAntonyConfirmee) bloquants.push('Adresse d’Antony : à confirmer (valide.adresseAntonyConfirmee).');
   if (!/^\S+@\S+\.\S+$/.test(site.email)) bloquants.push('Adresse e-mail du cabinet manquante (email).');
   if (!/^\d{3} \d{3} \d{3} \d{5}$/.test(site.legal.siret)) bloquants.push('SIRET manquant ou mal écrit (legal.siret).');
   if (!/^\d{11}$/.test(site.praticien.numeroRpps)) bloquants.push('Numéro RPPS manquant ou mal écrit (praticien.numeroRpps).');

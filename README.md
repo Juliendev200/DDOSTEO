@@ -53,8 +53,8 @@ Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` �
 
 `npm run verifier` liste les points en attente. Tant qu'il en reste un, la construction échoue avec `demo: false` : le site ne peut pas partir en ligne avec une donnée provisoire.
 
-1. Compléter `src/config/site.ts` : `email` ; facultatifs : `legal.mediateur` et `duree`.
-2. Faire confirmer par Alexandre, puis passer à `true` dans `valide` : horaires des deux cabinets, adresse d'Antony, relecture de **tous** les textes (en priorité les 3 articles grossesse, bébé et seniors).
+1. Compléter si besoin `src/config/site.ts` : `legal.mediateur` et `duree` (facultatifs).
+2. Faire relire par Alexandre, puis passer `valide.textesRelus` à `true` : **tous** les textes (en priorité les 3 articles grossesse, bébé et seniors).
 3. Remplacer les 4 photos de `src/assets/photos/` (mêmes noms de fichiers).
 4. Recopier 5 à 8 vrais avis Google dans `src/data/avis.ts` (facultatif) et actualiser la note.
 5. Mettre aux articles leur vraie date de publication.

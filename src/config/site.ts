@@ -2,7 +2,8 @@
  * TOUTES les informations du cabinet sont ici.
  * Modifier ce fichier met à jour tout le site : pages, pied de page, boutons et données structurées (JSON-LD).
  *
- * Informations relevées sur la page Doctolib d'Alexandre et sur ses deux fiches Google le 31/12/2026.
+ * Informations relevées sur la page Doctolib d'Alexandre et sur ses deux fiches Google le 31/12/2026,
+ * puis corrigées avec ses réponses du 01/01/2027 (horaires d'Antony, adresse, e-mail).
  * Ce qui n'est pas encore connu est laissé vide ('') : le site ne l'affiche pas, et
  * `npm run verifier` en donne la liste. Tant qu'il manque un point obligatoire,
  * le site refuse de se construire avec `demo: false` (voir scripts/verifier-mise-en-ligne.mjs).
@@ -19,10 +20,10 @@ export const site = {
   valide: {
     /** Alexandre a relu tous les textes (pages, motifs, articles, parcours). */
     textesRelus: false,
-    /** Horaires des deux cabinets : Doctolib affiche Antony ET Vert-le-Petit ouverts le lundi et le mardi. */
-    horairesConfirmes: false,
-    /** Adresse d'Antony : « Avenue de la Providence » sur Doctolib, « Rue de la Providence » sur Google. */
-    adresseAntonyConfirmee: false,
+    /** Horaires des deux cabinets, confirmés le 01/01/2027 (Doctolib et Google sont à corriger pour Antony). */
+    horairesConfirmes: true,
+    /** Adresse d'Antony : « Avenue », confirmée le 01/01/2027 (la fiche Google écrit « Rue », à corriger). */
+    adresseAntonyConfirmee: true,
   },
 
   /** Adresse du site en production (sans barre finale), reprise par astro.config.mjs. */
@@ -81,7 +82,7 @@ export const site = {
 
   telephone: { affiche: '06 46 89 10 22', international: '+33646891022' },
   /** Adresse e-mail affichée sur le site (obligatoire dans les mentions légales). */
-  email: '',
+  email: 'alexandre.lefebvre@hotmail.com',
 
   rendezVous: {
     service: 'Doctolib',
@@ -130,8 +131,9 @@ export const site = {
       laisserAvis: 'https://search.google.com/local/writereview?placeid=ChIJcUPHA1G8mYYRrYsn4PatH-8',
     },
     horaires: [
-      { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], libelle: 'Du lundi au vendredi', ouverture: '09:00', fermeture: '20:00' },
-      { jours: ['Saturday'], libelle: 'Samedi', ouverture: '09:00', fermeture: '12:45' },
+      { jours: ['Wednesday'], libelle: 'Mercredi', ouverture: '14:00', fermeture: '17:00' },
+      { jours: ['Thursday'], libelle: 'Jeudi', ouverture: '14:00', fermeture: '21:00' },
+      { jours: ['Saturday'], libelle: 'Samedi', ouverture: '14:00', fermeture: '21:00' },
     ],
   },
 } as const;
