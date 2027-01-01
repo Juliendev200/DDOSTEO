@@ -48,6 +48,8 @@ export const site = {
   /** Mentions légales. */
   legal: {
     siret: '917 570 988 00019',
+    /** Adresse de l'entreprise, liée au SIRET (différente des deux cabinets). */
+    siege: '59 Rue Adolphe Pajeaud, 92160 Antony',
     /** Médiateur de la consommation (nom, adresse, site). Vide : la rubrique n'est pas affichée. Alexandre n'en a pas (31/12/2026). */
     mediateur: '',
     hebergeur: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, téléphone : +1 650 319 8930',
@@ -96,8 +98,8 @@ export const site = {
   },
 
   tarifs: [{ prestation: 'Consultation', prix: 60 }],
-  /** Durée d'une séance, par exemple '45 minutes' (absente de Doctolib). */
-  duree: '',
+  /** Durée d'une séance. */
+  duree: '40 minutes',
   paiement: ['Chèque', 'Espèces'],
   carteBancaire: false,
 

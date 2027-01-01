@@ -7,7 +7,7 @@ resume: "Dos, bassin, côtes, sommeil : des soins adaptés à chaque trimestre e
 ordre: 6
 maj: 2026-12-28
 photo: "cabinet"
-photoAlt: "Table de soin avec coussins pour l’installation des femmes enceintes"
+photoAlt: "Table de soin dans la salle de consultation de Vert-le-Petit"
 alertes:
   - "vous avez des saignements ou une perte de liquide ;"
   - "des contractions régulières apparaissent avant le terme ;"

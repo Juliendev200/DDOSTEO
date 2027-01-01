@@ -11,13 +11,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const racine = fileURLToPath(new URL('../', import.meta.url));
 
-// Empreintes des images provisoires « Photo à remplacer » (scripts/generer-visuels.mjs)
-const provisoires = {
-  'cabinet.jpg': 'f0e2c84f5e096a19',
-  'facade.jpg': 'ab2c5ae2324b9b06',
-  'portrait.jpg': '747470787402df2d',
-  'seance.jpg': '88a732fb2179744d',
-};
+// Empreintes des anciennes images provisoires « Photo à remplacer »
+const provisoires = ['f0e2c84f5e096a19', 'ab2c5ae2324b9b06', '747470787402df2d', '88a732fb2179744d'];
 const traces = /à compléter|exemple\.fr|A_REMPLACER|Photo à remplacer|lorem ipsum/i;
 
 /** @returns {{ bloquants: string[], conseils: string[] }} */
@@ -30,9 +25,9 @@ export function controler(site, donneesAvis, maintenant = new Date()) {
   if (!/^\S+@\S+\.\S+$/.test(site.email)) bloquants.push('Adresse e-mail du cabinet manquante (email).');
   if (!/^\d{3} \d{3} \d{3} \d{5}$/.test(site.legal.siret)) bloquants.push('SIRET manquant ou mal écrit (legal.siret).');
   if (!/^\d{11}$/.test(site.praticien.numeroRpps)) bloquants.push('Numéro RPPS manquant ou mal écrit (praticien.numeroRpps).');
-  for (const [nom, empreinte] of Object.entries(provisoires)) {
-    const reelle = createHash('sha256').update(readFileSync(join(racine, 'src/assets/photos', nom))).digest('hex');
-    if (reelle.startsWith(empreinte)) bloquants.push(`Photo provisoire à remplacer : src/assets/photos/${nom}`);
+  for (const nom of readdirSync(join(racine, 'src/assets/photos'))) {
+    const empreinte = createHash('sha256').update(readFileSync(join(racine, 'src/assets/photos', nom))).digest('hex');
+    if (provisoires.includes(empreinte.slice(0, 16))) bloquants.push(`Photo provisoire à remplacer : src/assets/photos/${nom}`);
   }
   const jour = maintenant.toISOString().slice(0, 10);
   for (const f of readdirSync(join(racine, 'src/content/blog')).filter((f) => f.endsWith('.md'))) {

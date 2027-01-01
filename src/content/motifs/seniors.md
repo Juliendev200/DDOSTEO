@@ -6,8 +6,8 @@ nom: "Seniors"
 resume: "Raideurs, arthrose, épaules qui coincent : des soins doux pour rester mobile et autonome."
 ordre: 7
 maj: 2026-12-28
-photo: "facade"
-photoAlt: "Entrée du cabinet d’ostéopathie de Vert-le-Petit"
+photo: "cabinet"
+photoAlt: "Salle de consultation du cabinet d’ostéopathie de Vert-le-Petit"
 alertes:
   - "vous avez chuté et vous avez mal à la hanche ou ne pouvez plus vous appuyer sur une jambe ;"
   - "une faiblesse soudaine d’un bras ou d’une jambe, une bouche qui dévie ou des troubles de la parole apparaissent : appelez immédiatement le 15 ;"

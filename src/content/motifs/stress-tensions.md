@@ -6,8 +6,8 @@ nom: "Stress et tensions"
 resume: "Épaules nouées, mâchoire serrée, souffle court : relâcher les tensions physiques que le stress entretient."
 ordre: 3
 maj: 2026-12-28
-photo: "cabinet"
-photoAlt: "Salle de consultation calme et lumineuse du cabinet d’ostéopathie"
+photo: "epaules"
+photoAlt: "Travail manuel sur les épaules pendant une séance d’ostéopathie"
 alertes:
   - "vous ressentez une douleur ou une oppression dans la poitrine, surtout à l’effort ;"
   - "vous avez des palpitations, un essoufflement inhabituel ou des malaises ;"

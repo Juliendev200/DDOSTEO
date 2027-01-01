@@ -1,6 +1,5 @@
-// Génère les visuels provisoires du site (photos à remplacer, image de partage, logo, favicons).
+// Génère l'image de partage (avec le portrait), le logo et les favicons.
 // Usage : node scripts/generer-visuels.mjs
-// Les vraies photos d'Alexandre remplaceront les fichiers de src/assets/photos/ (mêmes noms).
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -31,37 +30,23 @@ function colonne({ cx, top, height, amp, scale = 1, stroke = C.mousse, width = 2
   return out;
 }
 
-function photo({ w, h, titre, detail }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.sableClair}"/><stop offset="1" stop-color="${C.sable}"/></linearGradient></defs>
-  <rect width="${w}" height="${h}" fill="url(#g)"/>
-  <g opacity="0.55">${colonne({ cx: w * 0.72, top: h * 0.1, height: h * 0.8, amp: w * 0.035, scale: h / 520, stroke: C.gres, width: 2.2 })}</g>
-  <text x="${w * 0.08}" y="${h * 0.78}" font-family="Georgia, serif" font-size="${Math.round(h * 0.06)}" fill="${C.encre}">${titre}</text>
-  <text x="${w * 0.08}" y="${h * 0.78 + h * 0.07}" font-family="Arial, sans-serif" font-size="${Math.round(h * 0.035)}" fill="${C.argile}">${detail}</text>
-</svg>`;
-}
-
 async function jpg(svg, file) {
   await sharp(Buffer.from(svg)).jpeg({ quality: 84, mozjpeg: true }).toFile(file);
 }
 
-await mkdir('src/assets/photos', { recursive: true });
 await mkdir('public', { recursive: true });
 
-await jpg(photo({ w: 1200, h: 1500, titre: 'Photo à remplacer', detail: 'Portrait d’Alexandre au cabinet' }), 'src/assets/photos/portrait.jpg');
-await jpg(photo({ w: 1800, h: 1200, titre: 'Photo à remplacer', detail: 'La salle de consultation' }), 'src/assets/photos/cabinet.jpg');
-await jpg(photo({ w: 1800, h: 1200, titre: 'Photo à remplacer', detail: 'Une séance en cours (mains, table de soin)' }), 'src/assets/photos/seance.jpg');
-await jpg(photo({ w: 1800, h: 1200, titre: 'Photo à remplacer', detail: 'La façade et l’entrée du cabinet' }), 'src/assets/photos/facade.jpg');
 
 // Image de partage (réseaux sociaux, messageries) : 1200 × 630
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${C.sable}"/>
-  ${colonne({ cx: 1010, top: 70, height: 490, amp: 42, scale: 1.25, stroke: C.mousse, width: 3 })}
+${colonne({ cx: 752, top: 90, height: 450, amp: 30, scale: 0.95, stroke: C.mousse, width: 2.4 })}
   <text x="80" y="250" font-family="Georgia, serif" font-size="64" fill="${C.encre}">Alexandre Lefebvre</text>
-  <text x="80" y="330" font-family="Georgia, serif" font-size="44" fill="${C.mousse}">Ostéopathe à Vert-le-Petit (91)</text>
-  <text x="80" y="420" font-family="Arial, sans-serif" font-size="30" fill="${C.argile}">Dos, nuque, stress, sport, grossesse, bébés, seniors</text>
+  <text x="80" y="330" font-family="Georgia, serif" font-size="40" fill="${C.mousse}">Ostéopathe à Vert-le-Petit (91)</text>
+  <text x="80" y="420" font-family="Arial, sans-serif" font-size="27" fill="${C.argile}">Dos, nuque, stress, sport, grossesse, bébés</text>
 </svg>`;
-await jpg(og, 'public/og.jpg');
+const portrait = await sharp('src/assets/photos/portrait.jpg').resize(400, 630, { position: 'top' }).toBuffer();
+await sharp(Buffer.from(og)).composite([{ input: portrait, left: 800, top: 0 }]).jpeg({ quality: 84, mozjpeg: true }).toFile('public/og.jpg');
 
 // Logo carré (utilisé par les données structurées) et icônes
 const marque = (size, bg) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">

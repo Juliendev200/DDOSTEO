@@ -6,8 +6,8 @@ nom: "Cervicales et torticolis"
 resume: "Nuque raide, torticolis au réveil, tensions liées aux écrans : retrouver un cou qui tourne sans douleur."
 ordre: 1
 maj: 2026-12-19
-photo: "seance"
-photoAlt: "Séance d’ostéopathie sur la nuque au cabinet de Vert-le-Petit"
+photo: "epaules"
+photoAlt: "Mains de l’ostéopathe posées sur les épaules d’un patient"
 alertes:
   - "la douleur fait suite à un choc, une chute ou un accident de voiture ;"
   - "elle s’accompagne de fièvre, d’un mal de tête inhabituel ou d’une gêne à la lumière ;"

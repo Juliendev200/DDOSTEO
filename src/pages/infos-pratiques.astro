@@ -101,7 +101,7 @@ const faq = [
           <p><a href={itineraire} rel="noopener" target="_blank">Calculer mon itinéraire</a></p>
           {site.cabinet.visitesDomicile && <p>Vous ne pouvez pas vous déplacer ? Des visites à domicile sont possibles : appelez pour en parler.</p>}
           <p>{nomComplet} consulte aussi <a href={site.antony.chemin}>à {site.antony.ville} ({site.antony.departementNumero})</a>, avec un tarif et des horaires différents.</p>
-          <Image src={photos.facade} alt={`Façade et entrée du cabinet d’ostéopathie, ${site.cabinet.rue} à ${ville}`} widths={[480, 720]} sizes="(min-width: 48rem) 480px, 100vw" />
+          <Image src={photos.plaque} alt={`Plaque professionnelle : ${nomComplet}, ostéopathe D.O., diplômé de l’école Ostéobio`} widths={[480, 760]} sizes="(min-width: 48rem) 480px, 100vw" />
         </section>
 
         <section aria-labelledby="t-preparer">
@@ -176,8 +176,7 @@ const faq = [
   .grille :global(img) {
     border-radius: var(--rayon);
     margin-top: 1rem;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
     width: 100%;
+    height: auto;
   }
 </style>

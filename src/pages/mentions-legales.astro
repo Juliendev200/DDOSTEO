@@ -12,7 +12,8 @@ import { site, nomComplet, adresseLigne } from '../config/site';
       <p>
         {nomComplet}, {site.praticien.titre}<br />
         Entreprise individuelle, SIRET : {site.legal.siret}<br />
-        {adresseLigne}<br />
+        Siège : {site.legal.siege}<br />
+        Cabinet principal : {adresseLigne}<br />
         Téléphone : {site.telephone.affiche}<br />
         E-mail : {site.email || 'à compléter'}<br />
         Directeur de la publication : {nomComplet}

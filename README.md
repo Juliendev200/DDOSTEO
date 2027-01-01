@@ -2,7 +2,7 @@
 
 Site statique construit avec [Astro](https://astro.build), pensé pour le référencement local (« ostéopathe + ville », « motif + ville »).
 
-> ⚠️ **Site en préparation** : les coordonnées sont réelles (Doctolib et fiches Google, relevé du 31/12/2026), mais les photos sont provisoires et les textes n'ont pas encore été relus par Alexandre.
+> ⚠️ **Site en préparation** : les coordonnées et les photos sont réelles, mais les textes n'ont pas encore été relus par Alexandre.
 > Tant que `demo: true` dans `src/config/site.ts`, un bandeau l'indique et toutes les pages sont en `noindex`.
 > `npm run verifier` donne la liste de ce qui manque.
 
@@ -55,7 +55,7 @@ Chaque page motif ou article est un fichier Markdown avec un en-tête (`title` �
 
 1. Compléter si besoin `src/config/site.ts` : `legal.mediateur` et `duree` (facultatifs).
 2. Faire relire par Alexandre, puis passer `valide.textesRelus` à `true` : **tous** les textes (en priorité les 3 articles grossesse, bébé et seniors).
-3. Remplacer les 4 photos de `src/assets/photos/` (mêmes noms de fichiers).
+3. Facultatif : remplacer les photos de `src/assets/photos/` par les fichiers d'origine (mêmes noms). Celles en place viennent des fiches Google, en 900 pixels de large. Lancer ensuite `npm run visuels` pour refaire l'image de partage.
 4. Recopier 5 à 8 vrais avis Google dans `src/data/avis.ts` (facultatif) et actualiser la note.
 5. Mettre aux articles leur vraie date de publication.
 6. Passer `demo` à `false`, puis `npm run build`.

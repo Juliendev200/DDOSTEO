@@ -7,7 +7,7 @@ resume: "Un accompagnement très doux pour les tout-petits et les enfants, en li
 ordre: 5
 maj: 2026-12-28
 photo: "cabinet"
-photoAlt: "Espace de consultation adapté aux bébés et aux enfants"
+photoAlt: "Salle de consultation du cabinet d’ostéopathie de Vert-le-Petit"
 alertes:
   - "votre bébé de moins de 3 mois a de la fièvre ;"
   - "il refuse de boire, vomit de façon répétée ou a moins de couches mouillées que d’habitude ;"

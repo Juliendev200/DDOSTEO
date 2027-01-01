@@ -18,7 +18,7 @@ const motifs = defineCollection({
     /** Une phrase pour les listes de motifs. */
     resume: z.string(),
     ordre: z.number(),
-    photo: z.enum(['seance', 'cabinet', 'portrait', 'facade']).default('seance'),
+    photo: z.enum(['seance', 'cabinet', 'portrait', 'epaules']).default('seance'),
     photoAlt: z.string(),
     /** Signes qui imposent de consulter d'abord un médecin (affichés dans un encadré). */
     alertes: z.array(z.string()).min(1),

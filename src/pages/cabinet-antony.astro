@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 /**
  * Unique page du cabinet secondaire. Elle s'adresse aux personnes qui cherchent Alexandre à Antony,
  * et c'est le lien à mettre sur la fiche Google d'Antony. Ne pas la décliner par motif.
@@ -10,7 +11,7 @@ import ListeMotifs from '../components/ListeMotifs.astro';
 import BandeauRdv from '../components/BandeauRdv.astro';
 import { site, nomComplet, telHref, lienRdv, heureFr, itineraireVers, paiementTexte } from '../config/site';
 import { noteGoogleAntony } from '../data/avis';
-import { prixFr, dateFr } from '../lib/outils';
+import { photos, prixFr, dateFr } from '../lib/outils';
 import { cabinetAntony, urlAbsolue, ids } from '../lib/schema';
 
 const a = site.antony;
@@ -47,6 +48,7 @@ const page = { '@type': 'WebPage', '@id': `${urlAbsolue(a.chemin)}#page`, url: u
           <p class="adresse">{a.rue}<br />{a.codePostal} {a.ville}</p>
           <ul>{a.acces.map((x) => <li>{x}</li>)}</ul>
           <p><a href={itineraireVers(a, a.google.placeId)} rel="noopener" target="_blank">Calculer mon itinéraire</a></p>
+          <Image class="salle" src={photos.antony} alt={`Salle de consultation du cabinet d’ostéopathie d’${a.ville}`} widths={[480, 800]} sizes="(min-width: 48rem) 480px, 100vw" />
         </section>
 
         <section aria-labelledby="t-horaires">
@@ -125,6 +127,14 @@ const page = { '@type': 'WebPage', '@id': `${urlAbsolue(a.chemin)}#page`, url: u
   }
   .grille h2 {
     font-size: var(--t-xl);
+  }
+  .grille :global(.salle) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 80%;
+    border-radius: var(--rayon);
+    margin-top: 1rem;
   }
   .adresse {
     font-weight: 700;

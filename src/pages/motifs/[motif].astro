@@ -10,7 +10,7 @@ import Avis from '../../components/Avis.astro';
 import ListeMotifs from '../../components/ListeMotifs.astro';
 import BandeauRdv from '../../components/BandeauRdv.astro';
 import { site, lienRdv, telHref, prixMin, prixMax } from '../../config/site';
-import { photos, dateFr } from '../../lib/outils';
+import { photos, cadrage, dateFr } from '../../lib/outils';
 import { pageFaq, service } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -53,7 +53,7 @@ const schema = [service({ nom: d.nom, description: d.description, chemin }), ...
     </article>
 
     <aside class="encart" aria-label="En pratique">
-      <Image src={photos[d.photo]} alt={d.photoAlt} widths={[400, 640]} sizes="(min-width: 64rem) 320px, 100vw" />
+      <Image src={photos[d.photo]} alt={d.photoAlt} style={`object-position: ${cadrage[d.photo]}`} widths={[400, 640]} sizes="(min-width: 64rem) 320px, 100vw" />
       <div class="encart__texte">
         <p class="encart__titre">En pratique</p>
         <ul>

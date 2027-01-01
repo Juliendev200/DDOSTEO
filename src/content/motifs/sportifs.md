@@ -6,8 +6,8 @@ nom: "Sportifs"
 resume: "Course, foot, tennis, vélo, équitation : préparer une échéance, récupérer, reprendre après une blessure."
 ordre: 4
 maj: 2026-12-19
-photo: "seance"
-photoAlt: "Bilan de mobilité de la hanche et du genou d’un sportif"
+photo: "portrait"
+photoAlt: "Alexandre Lefebvre, ostéopathe, dans une salle de sport"
 alertes:
   - "la douleur fait suite à un choc, une chute ou un craquement avec gonflement rapide ;"
   - "vous ne pouvez plus prendre appui sur votre jambe ou utiliser votre bras ;"

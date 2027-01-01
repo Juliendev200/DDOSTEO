@@ -75,7 +75,7 @@ const faq = [
       <div class="hero__visuel">
         <Colonne class="hero__colonne" hauteur={560} />
         <div class="hero__arche">
-          <Image src={photos.portrait} alt={`${nomComplet}, ostéopathe, dans son cabinet de ${ville}`} widths={[360, 540, 720]} sizes="(min-width: 64rem) 360px, 70vw" loading="eager" fetchpriority="high" />
+          <Image src={photos.portrait} alt={`${nomComplet}, ostéopathe à ${ville}`} widths={[360, 540, 720]} sizes="(min-width: 64rem) 360px, 70vw" loading="eager" fetchpriority="high" />
         </div>
       </div>
     </div>
@@ -94,7 +94,7 @@ const faq = [
   <section class="section section--sable" aria-labelledby="titre-approche">
     <div class="conteneur approche">
       <div class="approche__photo">
-        <Image src={photos.seance} alt="Séance d’ostéopathie : travail manuel doux sur le dos d’une patiente" widths={[480, 720, 960]} sizes="(min-width: 64rem) 460px, 100vw" />
+        <Image src={photos.seance} alt="Séance d’ostéopathie : travail manuel sur le bas du dos" widths={[480, 720, 960]} sizes="(min-width: 64rem) 460px, 100vw" />
       </div>
       <div class="approche__texte">
         <h2 id="titre-approche">Comprendre d’où vient la gêne, puis redonner du mouvement</h2>
@@ -273,7 +273,8 @@ const faq = [
   .approche__photo :global(img) {
     border-radius: var(--rayon);
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
+    max-height: 38rem;
     object-fit: cover;
   }
   .approche__texte {
