@@ -11,7 +11,7 @@ export const photos = { portrait, cabinet, seance, epaules, plaque, antony };
 export const cadrage = { portrait: '50% 18%', cabinet: '50% 95%', seance: '50% 100%', epaules: '50% 50%' };
 
 export function dateFr(d: Date) {
-  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
 }
 
 export function nombreMots(texte = '') {

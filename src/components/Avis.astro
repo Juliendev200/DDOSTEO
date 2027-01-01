@@ -14,6 +14,7 @@ interface Props {
 const { nombre = 6, motif, titre = 'L’avis des patients' } = Astro.props;
 const tries = motif ? [...tousLesAvis].sort((a, b) => Number(b.motif === motif) - Number(a.motif === motif)) : tousLesAvis;
 const selection = tries.slice(0, nombre);
+const moisFr = (mois: string) => new Date(`${mois.slice(0, 7)}-01T12:00:00Z`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const noteTexte = noteGoogle.note.toLocaleString('fr-FR');
 // Sans avis recopié, l'accueil affiche la note Google seule et les pages motifs n'affichent rien.
 const visible = selection.length > 0 || !motif;
@@ -35,6 +36,7 @@ const visible = selection.length > 0 || !motif;
       </div>
     </div>
 
+    {selection.length > 0 && <p class="avis__mention">Sélection d’avis publiés sur la fiche Google du cabinet de {site.cabinet.ville}.</p>}
     {selection.length > 0 && <ul class="avis__liste">
       {
         selection.map((a) => (
@@ -51,7 +53,7 @@ const visible = selection.length > 0 || !motif;
                 <p>{a.texte}</p>
               </blockquote>
               <figcaption>
-                {a.auteur}, <time datetime={a.date}>{dateFr(new Date(a.date))}</time>
+                {a.auteur}, visite en <time datetime={a.date.slice(0, 7)}>{moisFr(a.date)}</time>
               </figcaption>
             </figure>
           </li>
@@ -87,6 +89,11 @@ const visible = selection.length > 0 || !motif;
   .etoiles :global(svg) {
     width: 1.25rem;
     height: 1.25rem;
+  }
+  .avis__mention {
+    margin: 0 0 1.5rem;
+    font-size: var(--t-s);
+    color: var(--argile);
   }
   .avis__liste {
     list-style: none;
