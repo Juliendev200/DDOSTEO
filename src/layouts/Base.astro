@@ -4,6 +4,8 @@ import '@fontsource/alegreya-sans/400.css';
 import '@fontsource/alegreya-sans/500.css';
 import '@fontsource/alegreya-sans/700.css';
 import '../styles/global.css';
+import policeTitres from '@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2?url';
+import policeTexte from '@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2?url';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import BarreMobile from '../components/BarreMobile.astro';
@@ -64,6 +66,8 @@ const graphe = {
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#e4d2b7" />
 
+    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -3,6 +3,45 @@
    Titres : Alegreya (serif humaniste, trait de plume = la main)
    Texte  : Alegreya Sans (même famille, lisible, tous âges)
 ------------------------------------------------------------------- */
+/* Polices de secours aux mêmes dimensions qu'Alegreya : quand la vraie police arrive, la page ne saute pas.
+   Valeurs calculées sur les textes du site (largeur moyenne des caractères, hauteurs de ligne). */
+@font-face {
+  font-family: 'Alegreya Sans secours';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans');
+  font-weight: 400 500;
+  size-adjust: 85.8%;
+  ascent-override: 104.9%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya Sans secours';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 81.8%;
+  ascent-override: 110%;
+  descent-override: 36.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya secours';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  font-weight: 400;
+  size-adjust: 101.1%;
+  ascent-override: 100.5%;
+  descent-override: 34.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Alegreya secours';
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
+  font-weight: 600 900;
+  size-adjust: 96.1%;
+  ascent-override: 105.7%;
+  descent-override: 35.9%;
+  line-gap-override: 0%;
+}
+
 :root {
   --papier: #fdfbf7;
   --sable-clair: #f3e9da;
@@ -14,8 +53,8 @@
   --argile: #6a5d51;
   --argile-fonce: #574b40;
 
-  --serif: 'Alegreya Variable', 'Alegreya', Georgia, serif;
-  --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'Alegreya Variable', 'Alegreya', 'Alegreya secours', Georgia, serif;
+  --sans: 'Alegreya Sans', 'Alegreya Sans secours', 'Segoe UI', system-ui, sans-serif;
 
   /* Échelle typographique (rapport 1,25) */
   --t-xs: 0.875rem;
